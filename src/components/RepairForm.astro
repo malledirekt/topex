@@ -1,25 +1,82 @@
 ---
 // Reparatur-Anfrage (nach Vorbild topex.de) – sendet wie das Kontaktformular an /api/lead.php
 const field = 'w-full border border-ink/15 bg-white px-4 py-3.5 text-ink placeholder:text-ink/35 outline-none transition-colors focus:border-brand';
-const devices = ['topex Drucker', 'topex Spender', 'Tischdrucker (Zebra / Honeywell / …)', 'Steuerung', 'Laser und Laserzubehör', 'Thermoleiste', 'Anderes'];
+
+// Was eingesendet wird → auswählbare Typen und ob eine Seriennummer abgefragt wird.
+// Leere Typenliste = freies Textfeld.
+const devices = [
+  { label: 'topex Drucker', models: ['7054', '7108', '7162'], serial: false },
+  { label: 'topex Spender', models: ['7054', '7108', '7162'], serial: false },
+  { label: 'Tischdrucker (Zebra / Honeywell / …)', models: [], serial: false },
+  { label: 'Steuerung', models: ['7100', '7200', '7250'], serial: true },
+  { label: 'Laser und Laserzubehör', models: [], serial: true },
+  { label: 'Thermoleiste', models: ['7054', '7108', '7162'], serial: true },
+  { label: 'Anderes', models: [], serial: true },
+];
+
+const help = [
+  {
+    id: 'help-serial',
+    title: 'Wo finde ich die Seriennummer?',
+    img: '/img/typenschild-steuerung.jpg',
+    alt: 'Typenschild einer Steuerung mit markierter Seriennummer (SN)',
+    text: 'Die Seriennummer steht als „SN" auf dem Typenschild des Bauteils – zum Beispiel an Steuerung, Laser, Optik oder Thermoleiste.',
+  },
+  {
+    id: 'help-plant',
+    title: 'Wo finde ich die Anlagen- oder Maschinennummer?',
+    img: '/img/typenschild-anlage.jpg',
+    alt: 'Typenschilder von Drucker und Spender mit markierter Maschinen-Nr.',
+    text: 'Die Nummer steht als „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender. Bei Teilen einer Anlage (Laser, Thermoleiste, Steuerung usw.) tragen Sie bitte die Nummer der Anlage ein, in der die Teile verbaut sind.',
+  },
+];
+const infoBtn = 'inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-medium text-brand underline-offset-4 hover:underline';
 ---
-<form id="repair-form" class="marks relative border border-line bg-white p-6 text-brand shadow-[0_30px_80px_-40px_rgb(18_19_23/.35)] sm:p-10" action="/api/lead.php" method="post" novalidate>
+<form id="repair-form" class="marks relative border border-line bg-white p-6 text-brand shadow-[0_30px_80px_-40px_rgb(18_19_23/.35)] sm:p-10" action="/api/lead.php" method="post" novalidate data-devices={JSON.stringify(devices)}>
   <input type="hidden" name="interest" value="Reparatur-Anfrage" />
+
+  <!-- Absender -->
   <div class="grid gap-5 text-ink sm:grid-cols-2">
     <label class="block"><span class="label text-steel">Firma</span><input name="company" autocomplete="organization" class={`mt-2 ${field}`} /></label>
     <label class="block"><span class="label text-steel">Ansprechpartner *</span><input name="name" required autocomplete="name" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">Straße, Hausnummer</span><input name="street" autocomplete="street-address" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">PLZ, Ort</span><input name="city" autocomplete="off" class={`mt-2 ${field}`} /></label>
     <label class="block"><span class="label text-steel">E-Mail *</span><input name="email" type="email" required autocomplete="email" class={`mt-2 ${field}`} /></label>
     <label class="block"><span class="label text-steel">Telefon</span><input name="phone" type="tel" autocomplete="tel" class={`mt-2 ${field}`} /></label>
-    <label class="block sm:col-span-2"><span class="label text-steel">Bezugsnummer</span><input name="ref" class={`mt-2 ${field}`} placeholder="Ihre Referenz-, Bestell- oder Vorgangsnummer" /></label>
-    <label class="block"><span class="label text-steel">Was möchten Sie einsenden?</span>
-      <select name="device" class={`mt-2 ${field} appearance-none`}>
+    <label class="block sm:col-span-2"><span class="label text-steel">Bezugsnummer</span><input name="ref" class={`mt-2 ${field}`} placeholder="Ihre Referenz-, Bestell- oder interne Vorgangsnummer (falls vorhanden)" /></label>
+  </div>
+
+  <!-- Gerät -->
+  <h3 class="mt-10 border-t border-line pt-8 text-xl font-bold tracking-tight text-ink">Was möchten Sie einsenden?</h3>
+  <div class="mt-5 grid gap-5 text-ink sm:grid-cols-2">
+    <label class="block"><span class="label text-steel">Produkt</span>
+      <select name="device" id="rf-device" class={`mt-2 ${field} appearance-none`}>
         <option value="">Bitte wählen</option>
-        {devices.map((d) => <option>{d}</option>)}
+        {devices.map((d) => <option>{d.label}</option>)}
       </select>
     </label>
-    <label class="block"><span class="label text-steel">Typ / Modell</span><input name="model" class={`mt-2 ${field}`} placeholder="z. B. 7054, 7108, 7162, 7200" /></label>
-    <label class="block"><span class="label text-steel">Seriennr.</span><input name="serial" class={`mt-2 ${field}`} /></label>
-    <label class="block"><span class="label text-steel">Anlagennr.</span><input name="plant" class={`mt-2 ${field}`} /></label>
+    <label class="block" id="rf-model-wrap"><span class="label text-steel">Typ</span>
+      <select name="model" id="rf-model" class={`mt-2 ${field} appearance-none`} disabled>
+        <option value="">Zuerst Produkt wählen</option>
+      </select>
+    </label>
+    <label class="block sm:col-span-2" id="rf-other-wrap" hidden><span class="label text-steel" id="rf-other-label">Typ / Bezeichnung</span><input name="model_other" id="rf-other" class={`mt-2 ${field}`} placeholder="Hersteller, Typ oder Bezeichnung" /></label>
+
+    <div id="rf-serial-wrap">
+      <div class="flex items-end justify-between gap-3">
+        <label for="rf-serial" class="label text-steel">Seriennr.</label>
+        <button type="button" class={infoBtn} data-help="help-serial"><span class="flex h-5 w-5 items-center justify-center rounded-full border border-brand text-[0.7rem] font-semibold leading-none" aria-hidden="true">i</span>Wo finde ich das?</button>
+      </div>
+      <input name="serial" id="rf-serial" class={`mt-2 ${field}`} />
+    </div>
+    <div>
+      <div class="flex items-end justify-between gap-3">
+        <label for="rf-plant" class="label text-steel">Anlagen- oder Maschinennr.</label>
+        <button type="button" class={infoBtn} data-help="help-plant"><span class="flex h-5 w-5 items-center justify-center rounded-full border border-brand text-[0.7rem] font-semibold leading-none" aria-hidden="true">i</span>Wo finde ich das?</button>
+      </div>
+      <input name="plant" id="rf-plant" class={`mt-2 ${field}`} />
+    </div>
+
     <label class="block sm:col-span-2"><span class="label text-steel">Fehlerbeschreibung *</span><textarea name="message" rows="6" required class={`mt-2 ${field} resize-y`} placeholder="Was funktioniert nicht? Sind sichtbare Schäden zu erkennen?"></textarea></label>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
     <input type="hidden" name="t" value="0" />
@@ -34,9 +91,73 @@ const devices = ['topex Drucker', 'topex Spender', 'Tischdrucker (Zebra / Honeyw
   </div>
 </form>
 
+<!-- Info-Pop-ups -->
+{help.map((h) => (
+  <dialog id={h.id} data-lenis-prevent class="m-auto w-[min(92vw,40rem)] border border-line bg-white p-0 text-ink shadow-[0_30px_80px_-20px_rgb(18_19_23/.5)] backdrop:bg-ink/60">
+    <div class="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
+      <h3 class="text-lg font-bold tracking-tight">{h.title}</h3>
+      <button type="button" data-close class="flex h-9 w-9 shrink-0 items-center justify-center border border-ink/15 text-xl leading-none hover:border-brand hover:text-brand" aria-label="Schließen">×</button>
+    </div>
+    <div class="p-6">
+      <img src={h.img} alt={h.alt} width="566" height="425" loading="lazy" class="h-auto w-full border border-line" />
+      <p class="mt-4 text-ink/75">{h.text}</p>
+    </div>
+  </dialog>
+))}
+
 <script>
   const form = document.getElementById('repair-form') as HTMLFormElement | null;
   if (form) {
+    // --- Typ-Auswahl abhängig vom gewählten Produkt ---
+    type Device = { label: string; models: string[]; serial: boolean };
+    const devices: Device[] = JSON.parse(form.dataset.devices || '[]');
+    const device = document.getElementById('rf-device') as HTMLSelectElement;
+    const model = document.getElementById('rf-model') as HTMLSelectElement;
+    const modelWrap = document.getElementById('rf-model-wrap')!;
+    const other = document.getElementById('rf-other') as HTMLInputElement;
+    const otherWrap = document.getElementById('rf-other-wrap')!;
+    const serialWrap = document.getElementById('rf-serial-wrap')!;
+    const serial = document.getElementById('rf-serial') as HTMLInputElement;
+
+    const syncOther = () => {
+      const d = devices.find((x) => x.label === device.value);
+      const free = !!d && (d.models.length === 0 || model.value === 'Andere');
+      otherWrap.hidden = !free;
+      if (!free) other.value = '';
+    };
+    const syncDevice = () => {
+      const d = devices.find((x) => x.label === device.value);
+      model.innerHTML = '';
+      if (!d) {
+        model.add(new Option('Zuerst Produkt wählen', ''));
+        model.disabled = true; modelWrap.hidden = false;
+      } else if (d.models.length) {
+        model.add(new Option(`${d.label} auswählen …`, ''));
+        [...d.models, 'Andere'].forEach((m) => model.add(new Option(m, m)));
+        model.disabled = false; modelWrap.hidden = false;
+      } else {
+        model.disabled = true; modelWrap.hidden = true;
+      }
+      const showSerial = !d || d.serial;
+      serialWrap.hidden = !showSerial;
+      if (!showSerial) serial.value = '';
+      syncOther();
+    };
+    device.addEventListener('change', syncDevice);
+    model.addEventListener('change', syncOther);
+    form.addEventListener('reset', () => window.setTimeout(syncDevice));
+    syncDevice();
+
+    // --- Info-Pop-ups ---
+    document.querySelectorAll<HTMLButtonElement>('[data-help]').forEach((b) => b.addEventListener('click', () => {
+      (document.getElementById(b.dataset.help!) as HTMLDialogElement | null)?.showModal();
+    }));
+    document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dlg) => {
+      dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // Klick neben das Fenster schließt
+    });
+
+    // --- Absenden ---
     const started = Date.now();
     const status = document.getElementById('repair-status')!;
     form.addEventListener('submit', async (e) => {

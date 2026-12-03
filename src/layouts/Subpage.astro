@@ -72,26 +72,6 @@ const description = page.intro.slice(0, 155);
               <p class="mt-4 text-sm text-ink/60">Fotos von sichtbaren Schäden senden Sie uns bitte per E-Mail an <a href={`mailto:${mail('service')}`} class="underline hover:text-brand">{mail('service')}</a>.</p>
             </div>
           )}
-          {page.form === 'reparatur' && (
-            <div data-reveal>
-              <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Ausfüllhilfe</h2>
-              <dl class="mt-4 space-y-3 text-lg leading-relaxed text-ink/70">
-                <div><dt class="inline font-semibold text-ink">Bezugsnummer: </dt><dd class="inline">Ihre Referenz-, Bestell- oder interne Vorgangsnummer (falls vorhanden) – so können Sie unseren Kostenvoranschlag bzw. unsere Kontaktaufnahme zuordnen.</dd></div>
-                <div><dt class="inline font-semibold text-ink">Seriennummer: </dt><dd class="inline">Die Seriennummer des Bauteils (Steuerung, Laser, Optik, Thermoleiste usw.).</dd></div>
-                <div><dt class="inline font-semibold text-ink">Anlagennummer: </dt><dd class="inline">Die Nummer der Anlage (Maschinen-Nr.). Bei Teilen einer Anlage tragen Sie bitte die Nummer der Anlage ein, in der die Teile verbaut sind.</dd></div>
-              </dl>
-              <div class="mt-8 grid gap-6 sm:grid-cols-2">
-                <figure>
-                  <a href="/img/typenschild-anlage.jpg" target="_blank" rel="noopener" class="block overflow-hidden border border-line bg-white"><img src="/img/typenschild-anlage.jpg" width="566" height="425" alt="Typenschilder von Drucker und Spender mit markierter Maschinen-Nr." loading="lazy" class="h-auto w-full" /></a>
-                  <figcaption class="mt-3 border-b border-line pb-3 text-[0.95rem] text-ink/75"><span class="font-semibold text-ink">Anlagennummer</span> – „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender</figcaption>
-                </figure>
-                <figure>
-                  <a href="/img/typenschild-steuerung.jpg" target="_blank" rel="noopener" class="block overflow-hidden border border-line bg-white"><img src="/img/typenschild-steuerung.jpg" width="566" height="425" alt="Typenschild einer Steuerung mit markierter Seriennummer (SN)" loading="lazy" class="h-auto w-full" /></a>
-                  <figcaption class="mt-3 border-b border-line pb-3 text-[0.95rem] text-ink/75"><span class="font-semibold text-ink">Seriennummer</span> – „SN" auf dem Typenschild der Steuerung</figcaption>
-                </figure>
-              </div>
-            </div>
-          )}
           {page.sections.map((s, i) => (
             <div data-reveal style={`--d:${(i % 3) * 0.06}s`}>
               {s.title && <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{s.title}</h2>}

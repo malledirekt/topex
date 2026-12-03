@@ -38,7 +38,7 @@ const applications = [
           <p class="label text-brand" data-reveal>Leistungen</p>
           <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">Ihr Servicepartner für <span class="accent">komplexe Kennzeichnung.</span></h2>
         </div>
-        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">Vom Standard-Etikettenspender bis zur Sondermaschine: Wir liefern Service und Ersatzteile für Ihre Systeme. Etiketten und Verbrauchsmaterial erhalten Sie bei unserer Partnerfirma <a href={partner.url} target="_blank" rel="noopener" class="font-semibold text-brand underline-offset-4 hover:underline">Buday</a>.</p>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">Vom Standard-Etikettenspender bis zur Sondermaschine: Wir liefern Service und Ersatzteile für Ihre Systeme. Etiketten und Verbrauchsmaterial erhalten Sie bei unserer Muttergesellschaft <a href={partner.url} target="_blank" rel="noopener" class="font-semibold text-brand underline-offset-4 hover:underline">Buday</a>.</p>
       </div>
 
       <div class="mt-16 grid gap-6 md:grid-cols-2">
@@ -47,7 +47,7 @@ const applications = [
             <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-white">
               <img src={p.img} alt={p.title} loading="lazy" class="media absolute inset-0 h-full w-full object-cover" />
               <span class="label absolute left-5 top-5 bg-white/90 px-2 py-1 text-brand">{p.no}</span>
-              {p.external && <span class="label absolute right-5 top-5 bg-brand px-2 py-1 text-white">Partner: Buday</span>}
+              {p.external && <span class="label absolute right-5 top-5 bg-brand px-2 py-1 text-white">Muttergesellschaft: Buday</span>}
             </div>
             <div class="flex flex-1 flex-col p-7 sm:p-10">
               <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">{p.title}</h3>

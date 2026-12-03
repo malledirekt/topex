@@ -13,6 +13,7 @@ export const site = {
   register: { court: 'Amtsgericht Stuttgart', number: 'HRB 808800' },
   duns: '317425485',
   director: 'Sven Meinl',
+  shareholders: ['Marc Brunner', 'Lucas Russo'],
   // E-Mail-Adressen nach Zuständigkeit
   emails: [
     { key: 'info', label: 'Allgemein', address: 'info@topex-systems.com' },
@@ -25,7 +26,7 @@ export const site = {
 };
 export const mail = (key: string) => site.emails.find((e) => e.key === key)!.address;
 
-// Partnerfirma für Etiketten & Verbrauchsmaterial
+// Muttergesellschaft – liefert Etiketten & Verbrauchsmaterial
 export const partner = { name: 'Buday GmbH', url: 'https://www.buday.com/' };
 
 // Leistungen auf der Startseite (Detailtexte der Unterseiten: src/data/pages.ts)
@@ -72,9 +73,9 @@ export const services = [
     href: partner.url,
     img: '/img/mod-standardetiketten.jpg',
     title: 'Etiketten & Transferfolien',
-    claim: 'Jetzt bei unserer Partnerfirma Buday.',
-    text: 'Etiketten und Verbrauchsmaterial liefert ab sofort unsere Partnerfirma, die Buday GmbH. Bestehende Artikel und Artikelstammdaten bleiben unverändert.',
-    items: ['Standardetiketten', 'Sonderetiketten', 'Funktionsetiketten', 'RFID-Etiketten / Smart Labels', 'Thermo-Transferfolien'],
+    claim: 'Jetzt bei unserer Muttergesellschaft Buday.',
+    text: 'Etiketten und Verbrauchsmaterial liefert ab sofort unsere Muttergesellschaft, die Buday GmbH. Bestehende Artikel und Artikelstammdaten bleiben unverändert.',
+    items: ['Standardetiketten', 'Sonderetiketten', 'Funktionsetiketten', 'Thermo-Transferfolien'],
     cta: 'Zu Buday',
     external: true,
   },

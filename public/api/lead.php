@@ -35,7 +35,7 @@ $name = $in('name', 120); $company = $in('company', 160); $email = $in('email', 
 $interest = $in('interest', 80); $message = $in('message', 4000);
 // Zusatzfelder der Reparatur-Anfrage (optional)
 $extra = [];
-foreach (['ref' => 'Bezugsnummer', 'device' => 'Einsendung', 'model' => 'Typ / Modell', 'serial' => 'Seriennr.', 'plant' => 'Anlagennr.'] as $k => $label) { $v = $in($k, 160); if ($v !== '') $extra[] = $label . ': ' . $v; }
+foreach (['street' => 'Straße', 'city' => 'PLZ, Ort', 'ref' => 'Bezugsnummer', 'device' => 'Einsendung', 'model' => 'Typ', 'model_other' => 'Typ / Bezeichnung', 'serial' => 'Seriennr.', 'plant' => 'Anlagen-/Maschinennr.'] as $k => $label) { $v = $in($k, 160); if ($v !== '') $extra[] = $label . ': ' . $v; }
 if ($interest === 'Bitte wählen') $interest = '';
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(422, ['ok' => false, 'error' => 'fields']);
 if (($_POST['consent'] ?? '') !== 'on') out(422, ['ok' => false, 'error' => 'consent']);
