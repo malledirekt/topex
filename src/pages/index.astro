@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { services, industries, workflow, partner } from '../data/site';
+import { services, industries, workflow, partner, partners } from '../data/site';
 
 const title = 'topex-systems – Support, Ersatzteile & Umbau für Kennzeichnungssysteme';
 const description = 'Ihr Servicepartner für industrielle Kennzeichnung: Support, Ersatzteile und Umbau von Bestandsanlagen für Etikettier-, Laser- und RFID-Systeme. Ersatzteilvertrieb und Service weltweit.';
@@ -124,6 +124,38 @@ const applications = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <!-- PARTNER INTERNATIONAL -->
+  <section id="partner" class="bg-paper scroll-mt-20">
+    <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-brand" data-reveal>Partner international</p>
+          <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">Service vor Ort. <span class="accent">Weltweit.</span></h2>
+        </div>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">In den USA und in China sind unsere Partner direkt für Sie da – für Vertrieb, Service und Ersatzteile.</p>
+      </div>
+      <div class="mt-16 grid gap-6 md:grid-cols-2">
+        {partners.map((p, i) => (
+          <article class="flex flex-col border border-line bg-white p-7 sm:p-10" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="label text-brand">{p.region}</span>
+            <h3 class="mt-6 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h3>
+            <p class="mt-1 text-ink/60">{p.sub}</p>
+            <p class="mt-4 font-medium text-brand">{p.scope}</p>
+            <address class="mt-6 border-t border-line pt-6 not-italic leading-relaxed text-ink/80">
+              {p.address.map((l) => <span class="block">{l}</span>)}
+            </address>
+            <dl class="mt-6 grid gap-x-6 gap-y-3 text-[0.95rem] sm:grid-cols-[auto_1fr]">
+              <dt class="label self-center text-steel">Kontakt</dt><dd class="text-ink/80">{p.contact}</dd>
+              <dt class="label self-center text-steel">E-Mail</dt><dd><a href={`mailto:${p.email}`} class="text-ink/80 hover:text-brand">{p.email}</a></dd>
+              <dt class="label self-center text-steel">Telefon</dt><dd><a href={`tel:${p.tel}`} class="text-ink/80 hover:text-brand">{p.phone}</a></dd>
+            </dl>
+            {p.web && <a href={p.web} target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 pt-8 font-semibold transition-colors hover:text-brand">{p.webLabel} <span aria-hidden="true">↗</span></a>}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 

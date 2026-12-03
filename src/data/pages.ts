@@ -151,7 +151,7 @@ export const servicePages: SubPage[] = [
     title: 'Produktabkündigungen',
     claim: 'Abgekündigte Baureihen im Überblick.',
     intro:
-      'Die folgenden Baureihen wurden abgekündigt und sind nicht mehr oder nur noch für begrenzte Zeit verfügbar. Bitte prüfen Sie anhand des Typenschilds, ob Ihre Drucker oder Steuerungen betroffen sind.',
+      'Die folgenden Baureihen wurden abgekündigt und sind nicht mehr oder nur noch für begrenzte Zeit verfügbar. Bitte prüfen Sie anhand des Typenschilds, ob Ihre Produkte betroffen sind.',
     sections: [
       { title: 'Drucker', bullets: [
         'Druckerserie 1000: 1000/8, 1100/8, 1200/8, 1300/8, 1000/12, 1100/12, 1200/12, 1300/12',
@@ -193,7 +193,6 @@ export const servicePages: SubPage[] = [
         'Verpackung: Versenden Sie das Gerät in der Originalverpackung bzw. mit Montagerahmen, um Transportschäden zu vermeiden.',
         'Kosten: Die Überprüfung wird nach Aufwand berechnet. Nach der Prüfung erhalten Sie einen Kostenvoranschlag; bei Beauftragung der Reparatur wird die Prüfpauschale angerechnet.',
       ] },
-      { title: 'Wo finde ich Serien- und Anlagennummer?', text: 'Die Seriennummer steht auf dem Typenschild der Komponente (Steuerung, Laser, Thermoleiste usw.). Die Anlagennummer ist die Nummer der Anlage, in der die Komponente verbaut ist.' },
     ],
   },
 ];

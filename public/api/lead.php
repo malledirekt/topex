@@ -71,7 +71,16 @@ $headers = [
   'Content-Transfer-Encoding: 8bit',
 ];
 $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-$ok = @mail($cfg['mail_to'], $encSubject, $body, implode("\r\n", $headers), '-f' . $cfg['mail_from'])
-   || @mail($cfg['mail_to'], $encSubject, $body, implode("\r\n", $headers));
+
+// Empfänger je nach Auswahl im Formular; ohne Auswahl an die Hauptadresse (mail_to)
+$routes = $cfg['routes'] ?? [
+  'Support' => 'service@topex-systems.com',
+  'Umbau von Bestandsanlagen' => 'service@topex-systems.com',
+  'Reparatur-Anfrage' => 'service@topex-systems.com',
+  'Ersatzteile' => 'order-service@topex-systems.com',
+];
+$to = $routes[$interest] ?? $cfg['mail_to'];
+$ok = @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $cfg['mail_from'])
+   || @mail($to, $encSubject, $body, implode("\r\n", $headers));
 
 out($ok ? 200 : 500, ['ok' => $ok]);

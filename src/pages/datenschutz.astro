@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Hosting-Anbieter der Live-Website – bei Wechsel hier anpassen.
+const hoster = { name: 'domainfactory GmbH', address: 'Oskar-Messter-Straße 33, 85737 Ismaning, Deutschland' };
+const h2 = 'text-2xl font-bold tracking-tight sm:text-3xl';
+const p = 'mt-4 text-lg leading-relaxed text-ink/70';
+---
+<Base title="Datenschutz | topex-systems" description="Datenschutzerklärung der Topex Systems GmbH – Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.">
+  <section class="relative overflow-hidden bg-paper">
+    <div class="absolute inset-0 grid-bg opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[90rem] px-5 pt-36 pb-14 sm:px-8 lg:px-12 lg:pt-44 lg:pb-16">
+      <h1 class="h-display text-5xl sm:text-6xl">Datenschutz</h1>
+      <p class="mt-6 max-w-2xl text-lg text-ink/70">Wir informieren Sie hier darüber, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden und welche Rechte Sie haben.</p>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper">
+    <div class="mx-auto max-w-[90rem] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <div class="max-w-3xl space-y-14">
+
+        <div>
+          <h2 class={h2}>1. Verantwortlicher</h2>
+          <p class={p}>
+            {site.legalName}<br />
+            {site.address.street}<br />
+            {site.address.zip} {site.address.city}<br />
+            Geschäftsführer: {site.director}<br />
+            Telefon: {site.phoneDisplay}<br />
+            E-Mail: <a href={`mailto:${site.email}`} class="underline hover:text-brand">{site.email}</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class={h2}>2. Aufruf der Website (Server-Logfiles)</h2>
+          <p class={p}>Beim Aufruf dieser Website übermittelt Ihr Browser automatisch Daten an den Server, die für die Auslieferung der Seite technisch erforderlich sind: IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, übertragene Datenmenge, Browsertyp und Betriebssystem sowie die zuvor besuchte Seite (Referrer). Diese Daten werden in Logfiles gespeichert, um den sicheren und stabilen Betrieb der Website zu gewährleisten, und nach kurzer Zeit gelöscht. Eine Zusammenführung mit anderen Daten findet nicht statt.</p>
+          <p class={p}>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im sicheren und störungsfreien Betrieb der Website.</p>
+        </div>
+
+        <div>
+          <h2 class={h2}>3. Hosting</h2>
+          <p class={p}>Diese Website wird bei der {hoster.name}, {hoster.address}, gehostet. Der Anbieter verarbeitet die unter Ziffer 2 genannten Daten in unserem Auftrag. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+        </div>
+
+        <div>
+          <h2 class={h2}>4. Kontaktformular und Reparatur-Anfrage</h2>
+          <p class={p}>Wenn Sie uns über das Kontaktformular oder die Reparatur-Anfrage schreiben, verarbeiten wir die von Ihnen eingegebenen Daten: Name, E-Mail-Adresse und Ihre Nachricht sowie – soweit Sie diese angeben – Firma, Telefonnummer, Ihr Anliegen, Bezugsnummer und Angaben zum Gerät (Typ, Serien- und Anlagennummer). Die Angaben werden per E-Mail an die für Ihr Anliegen zuständige Stelle in unserem Haus übermittelt und ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
+          <p class={p}>Zum Schutz vor Missbrauch wird beim Absenden kurzzeitig ein nicht rückrechenbarer Kennwert Ihrer IP-Adresse gespeichert, um zu viele Anfragen in kurzer Zeit zu begrenzen.</p>
+          <p class={p}>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf den Abschluss oder die Durchführung eines Vertrags gerichtet ist, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+        </div>
+
+        <div>
+          <h2 class={h2}>5. Kontakt per E-Mail oder Telefon</h2>
+          <p class={p}>Wenn Sie uns per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung Ihres Anliegens. Die Rechtsgrundlagen und die Speicherdauer entsprechen denen unter Ziffer 4.</p>
+        </div>
+
+        <div>
+          <h2 class={h2}>6. Cookies, Analyse und eingebundene Dienste</h2>
+          <p class={p}>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Skripte werden von unserem eigenen Server geladen; es werden keine Inhalte von Drittanbietern eingebunden.</p>
+          <p class={p}>Unsere Website enthält Links zu Websites anderer Anbieter, zum Beispiel zu unseren Partnern. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Für dessen Datenverarbeitung gilt die dortige Datenschutzerklärung.</p>
+        </div>
+
+        <div>
+          <h2 class={h2}>7. Ihre Rechte</h2>
+          <p class={p}>Sie haben das Recht auf Auskunft über die bei uns gespeicherten personenbezogenen Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) und Datenübertragbarkeit (Art. 20 DSGVO).</p>
+          <p class={p}><strong class="text-ink">Widerspruchsrecht:</strong> Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie der Verarbeitung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</p>
+          <p class={p}>Zur Ausübung Ihrer Rechte genügt eine Nachricht an <a href={`mailto:${site.email}`} class="underline hover:text-brand">{site.email}</a>.</p>
+        </div>
+
+        <div>
+          <h2 class={h2}>8. Beschwerderecht bei der Aufsichtsbehörde</h2>
+          <p class={p}>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+        </div>
+
+        <p class="text-sm text-ink/50">Stand: Dezember 2026</p>
+      </div>
+    </div>
+  </section>
+</Base>

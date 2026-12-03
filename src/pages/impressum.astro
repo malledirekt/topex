@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Impressum | topex-systems" description="Impressum der Topex Systems GmbH – Anbieterkennzeichnung, Anschrift, Kontakt und Registereintrag.">
+  <section class="relative overflow-hidden bg-paper">
+    <div class="absolute inset-0 grid-bg opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[90rem] px-5 pt-36 pb-14 sm:px-8 lg:px-12 lg:pt-44 lg:pb-16">
+      <h1 class="h-display text-5xl sm:text-6xl">Impressum</h1>
+    </div>
+  </section>
+  <section class="border-t border-line bg-paper">
+    <div class="mx-auto grid max-w-[90rem] gap-x-16 gap-y-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:px-12 lg:py-24">
+      <div>
+        <h2 class="label text-brand">Anbieter</h2>
+        <p class="mt-4 text-lg leading-relaxed text-ink/80">
+          <strong class="text-ink">{site.legalName}</strong><br />
+          {site.address.street}<br />
+          {site.address.zip} {site.address.city}
+        </p>
+        <p class="mt-2 text-sm text-ink/60">Firmenadresse – Anschrift für Bestellungen, Rechnungen und Post</p>
+        <p class="mt-6 text-lg leading-relaxed text-ink/80">Geschäftsführer: {site.director}</p>
+      </div>
+      <div>
+        <h2 class="label text-brand">Büro · Lieferung · Abholung</h2>
+        <p class="mt-4 text-lg leading-relaxed text-ink/80">
+          {site.office.street}<br />
+          {site.office.zip} {site.office.city}
+        </p>
+      </div>
+      <div>
+        <h2 class="label text-brand">Registereintrag</h2>
+        <p class="mt-4 text-lg leading-relaxed text-ink/80">
+          Registergericht: {site.register.court}<br />
+          Registernummer: {site.register.number}<br />
+          D-U-N-S® Nummer: {site.duns}
+        </p>
+      </div>
+      <div>
+        <h2 class="label text-brand">Kontakt</h2>
+        <p class="mt-4 text-lg text-ink/80">Telefon: <a href={`tel:${site.phone.replace(/[\s-]/g, '')}`} class="hover:text-brand">{site.phoneDisplay}</a></p>
+        <dl class="mt-4 space-y-3">
+          {site.emails.map((e) => (
+            <div>
+              <dt class="text-sm text-ink/60">{e.label}</dt>
+              <dd><a href={`mailto:${e.address}`} class="text-lg text-ink/80 hover:text-brand">{e.address}</a></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>
