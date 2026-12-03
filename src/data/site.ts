@@ -127,3 +127,17 @@ export const partners = [
     webLabel: '',
   },
 ];
+
+// Häufige Fragen – erscheinen auf der Startseite, als strukturierte Daten (FAQPage) und in /llms.txt
+export const faqs = [
+  { q: 'Was bietet topex-systems an?', a: 'Die Topex Systems GmbH ist Servicepartner für industrielle Kennzeichnung. Wir bieten Support, Ersatzteile und den Umbau (Retrofit) von Bestandsanlagen für topex Etikettier-, Laser- und RFID-Systeme.' },
+  { q: 'Wer ist mein Ansprechpartner für Service und Ersatzteile für topex Anlagen?', a: 'Service, Reparaturen und Ersatzteile für topex Kennzeichnungssysteme erhalten Sie bei der Topex Systems GmbH. Technische Anfragen richten Sie an service@topex-systems.com, kaufmännische Anfragen und Bestellungen an order-service@topex-systems.com.' },
+  { q: 'Liefert topex-systems noch neue Etikettier-, Laser- oder RFID-Systeme?', a: 'Nein. Wir konzentrieren uns auf Service, Ersatzteile und den Umbau bestehender Anlagen. Wenn Komponenten Ihrer Anlage abgekündigt sind, beraten wir Sie zu Ersatzteilen und zum Retrofit.' },
+  { q: 'Wo bekomme ich Etiketten und Transferfolien?', a: 'Etiketten und Verbrauchsmaterial liefert unsere Muttergesellschaft, die Buday GmbH (www.buday.com). Bestehende Artikel und Artikelstammdaten bleiben unverändert.' },
+  { q: 'Wie stelle ich eine Reparatur-Anfrage?', a: 'Füllen Sie das Formular unter Service › Reparatur-Anfrage aus und beschreiben Sie den Fehler. Nach der Prüfung erhalten Sie einen Kostenvoranschlag. Legen Sie dem Gerät nach Möglichkeit Original-Etiketten, ggf. Transferfolie und die Steuerung bei, damit wir die Funktion vollständig testen können.' },
+  { q: 'An welche Adresse sende ich defekte Geräte?', a: 'Bitte senden Sie Geräte und Anlagen ausschließlich an: Topex Systems GmbH, Daimlerstraße 2, 73268 Erkenbrechtsweiler – nicht an die Firmenadresse in Ditzingen.' },
+  { q: 'Wo finde ich die Seriennummer und die Anlagen- bzw. Maschinennummer?', a: 'Beide Nummern stehen auf dem Typenschild: die Seriennummer als „SN" auf dem Bauteil (z. B. Steuerung, Laser oder Thermoleiste), die Anlagennummer als „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender.' },
+  { q: 'Welche Angaben brauchen Sie für eine Ersatzteil-Anfrage?', a: 'Am schnellsten geht es mit den Angaben vom Typenschild: Gerätetyp, Seriennummer und – bei Teilen einer Anlage – die Anlagennummer. Wenn vorhanden, nennen Sie zusätzlich die Artikelnummer des Ersatzteils.' },
+  { q: 'Mein Drucker oder meine Steuerung ist abgekündigt – was kann ich tun?', a: 'Eine Übersicht der abgekündigten Baureihen finden Sie unter Service › Produktabkündigungen. Wir prüfen, welche Ersatzteile noch lieferbar sind, und beraten Sie zu Alternativen und zum Umbau Ihrer Bestandsanlage.' },
+  { q: 'Liefern Sie Ersatzteile auch ins Ausland?', a: 'Ja, Ersatzteilvertrieb und Service erfolgen weltweit. In den USA ist BTS International, LLC (Charlotte, NC) Ihr Ansprechpartner, in China die Changzhou Sinost Machinery Co., Ltd.' },
+];

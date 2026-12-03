@@ -1,0 +1,41 @@
+// /llms.txt – kompakte Zusammenfassung der Website für KI-Assistenten und LLM-Suchen.
+// Wird beim Build aus src/data erzeugt und bleibt so automatisch aktuell.
+import type { APIRoute } from 'astro';
+import { site, partner, partners, faqs } from '../data/site';
+import { servicePages } from '../data/pages';
+
+export const GET: APIRoute = () => {
+  const u = (path: string) => site.url + path;
+  const lines = [
+    `# topex-systems (${site.legalName})`,
+    '',
+    '> Servicepartner für industrielle Kennzeichnung: Support, Ersatzteile und Umbau (Retrofit) von Bestandsanlagen für topex Etikettier-, Laser- und RFID-Systeme. Ersatzteilvertrieb und Service weltweit. Neue Anlagen werden nicht mehr angeboten; Etiketten und Transferfolien liefert die Muttergesellschaft Buday GmbH.',
+    '',
+    '## Leistungen',
+    ...servicePages.map((p) => `- [${p.title}](${u(`/service/${p.slug}/`)}): ${p.intro}`),
+    `- [Etiketten & Transferfolien](${partner.url}): Lieferung über die Muttergesellschaft ${partner.name}.`,
+    '',
+    '## Unternehmen',
+    `- Firma: ${site.legalName}, Geschäftsführer ${site.director}`,
+    `- Firmenadresse (Bestellungen, Rechnungen, Post): ${site.address.street}, ${site.address.zip} ${site.address.city}, Deutschland`,
+    `- Büro, Lieferung, Abholung und Einsendung von Reparaturen: ${site.office.street}, ${site.office.zip} ${site.office.city}, Deutschland`,
+    `- Handelsregister: ${site.register.court}, ${site.register.number}`,
+    `- Telefon: ${site.phoneDisplay}`,
+    '',
+    '## Kontakt',
+    ...site.emails.map((e) => `- ${e.label}: ${e.address}`),
+    `- [Kontaktformular](${u('/#kontakt')})`,
+    `- [Reparatur-Anfrage](${u('/service/reparatur-anfrage/')})`,
+    '',
+    '## Partner international',
+    ...partners.map((p) => `- ${p.region}: ${p.name}, ${p.address.slice(0, 2).join(', ')} – ${p.scope}. Kontakt: ${p.contact}, ${p.email}, ${p.phone}${p.web ? `, ${p.web}` : ''}`),
+    '',
+    '## Häufige Fragen',
+    ...faqs.flatMap((f) => [`### ${f.q}`, f.a, '']),
+    '## Rechtliches',
+    `- [Impressum](${u('/impressum/')})`,
+    `- [Datenschutz](${u('/datenschutz/')})`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
