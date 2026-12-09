@@ -14,7 +14,7 @@ const org = {
   '@type': 'Organization',
   '@id': site.url + '/#organization',
   name: site.name,
-  alternateName: ['topex systems', 'topex-systems Kennzeichnungssysteme'],
+  alternateName: ['topex-systems', 'Topex Systems', 'topex systems Kennzeichnungssysteme'],
   legalName: site.legalName,
   url: site.url + '/',
   logo: site.url + '/img/logo-topex-systems.png',
@@ -24,7 +24,7 @@ const org = {
   address: { '@type': 'PostalAddress', streetAddress: site.address.street, postalCode: site.address.zip, addressLocality: site.address.city, addressCountry: site.address.country },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Service', itemListElement: servicePages.map((p) => ({ '@type': 'OfferCatalog', name: p.title, description: p.intro })) },
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: 'topex-systems', inLanguage: 'de-DE', publisher: { '@id': site.url + '/#organization' } };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: 'topex systems', inLanguage: 'de-DE', publisher: { '@id': site.url + '/#organization' } };
 ---
 <!doctype html>
 <html lang="de">
@@ -39,7 +39,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s
   <link rel="alternate" hreflang="x-default" href={canonical} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="de_DE" />
-  <meta property="og:site_name" content="topex-systems" />
+  <meta property="og:site_name" content="topex systems" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -57,8 +57,8 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s
 
   <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 data-[scrolled=true]:bg-white/85 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:border-line">
     <div class="mx-auto flex h-20 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-      <a href="/" class="shrink-0" aria-label="topex-systems – Startseite">
-        <img src="/img/logo-topex-systems.webp" alt="topex-systems" width="56" height="56" class="h-14 w-14" />
+      <a href="/" class="shrink-0" aria-label="topex systems – Startseite">
+        <img src="/img/logo-topex-systems.webp" alt="topex systems" width="56" height="56" class="h-14 w-14" />
       </a>
       <nav aria-label="Hauptnavigation" class="hidden lg:block">
         <ul class="flex items-center gap-7 text-[0.92rem] font-medium text-ink/70">
@@ -113,7 +113,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s
   <footer class="on-dark bg-ink text-white">
     <div class="mx-auto grid max-w-[90rem] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:px-12">
       <div class="lg:col-span-4">
-        <img src="/img/logo-topex-systems.webp" alt="topex-systems" width="88" height="88" class="h-22 w-22" loading="lazy" />
+        <img src="/img/logo-topex-systems.webp" alt="topex systems" width="88" height="88" class="h-22 w-22" loading="lazy" />
         <p class="mt-6 max-w-sm text-white/60">Servicepartner für industrielle Kennzeichnung: Support, Ersatzteile und Umbau von Bestandsanlagen.</p>
       </div>
       <div class="lg:col-span-3">

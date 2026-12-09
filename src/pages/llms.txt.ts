@@ -7,9 +7,9 @@ import { servicePages } from '../data/pages';
 export const GET: APIRoute = () => {
   const u = (path: string) => site.url + path;
   const lines = [
-    `# topex-systems (${site.legalName})`,
+    `# topex systems (${site.legalName})`,
     '',
-    '> Servicepartner für industrielle Kennzeichnung: Support, Ersatzteile und Umbau (Retrofit) von Bestandsanlagen für topex Etikettier-, Laser- und RFID-Systeme. Ersatzteilvertrieb und Service weltweit. Neue Anlagen werden nicht mehr angeboten; Etiketten und Transferfolien liefert die Muttergesellschaft Buday GmbH.',
+    '> Servicepartner für industrielle Kennzeichnung: Support, Ersatzteile und Umbau (Retrofit) von Bestandsanlagen für topex Etikettier-, Laser- und RFID-Systeme. Ersatzteilvertrieb und Service weltweit. Etiketten und Transferfolien liefert die Muttergesellschaft Buday GmbH.',
     '',
     '## Leistungen',
     ...servicePages.map((p) => `- [${p.title}](${u(`/service/${p.slug}/`)}): ${p.intro}`),

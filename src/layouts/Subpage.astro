@@ -6,7 +6,7 @@ import RepairForm from '../components/RepairForm.astro';
 
 interface Props { page: SubPage; section: string; sectionHref: string; }
 const { page, section, sectionHref } = Astro.props;
-const title = `${page.title} – ${section} | topex-systems`;
+const title = `${page.title} – ${section} | topex systems`;
 const description = page.intro.slice(0, 155);
 ---
 <Base title={title} description={description}>

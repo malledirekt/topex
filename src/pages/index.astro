@@ -6,7 +6,7 @@ import { services, industries, workflow, partner, partners, faqs } from '../data
 
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const title = 'topex-systems – Support, Ersatzteile & Umbau für Kennzeichnungssysteme';
+const title = 'topex systems – Support, Ersatzteile & Umbau für Kennzeichnungssysteme';
 const description = 'Ihr Servicepartner für industrielle Kennzeichnung: Support, Ersatzteile und Umbau von Bestandsanlagen für Etikettier-, Laser- und RFID-Systeme. Ersatzteilvertrieb und Service weltweit.';
 
 const proofItems = ['Made in Germany', 'Ersatzteilvertrieb und Service weltweit', 'Support', 'Ersatzteile', 'Umbau von Bestandsanlagen'];
@@ -93,7 +93,7 @@ const proof = [...proofItems, ...proofItems]; // doppelt, damit das Laufband auc
           <p class="label text-brand" data-reveal>Service</p>
           <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">Mit System <span class="accent">zum Erfolg.</span></h2>
         </div>
-        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">Von der ersten Anfrage bis zum After-Sales-Service begleitet Sie ein fester Ansprechpartner.</p>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">Ob einzelnes Ersatzteil oder kompletter Ersatzdrucker – Sie haben einen festen Ansprechpartner, der Ihre Anlage kennt.</p>
       </div>
       <ol class="mt-16 grid gap-6 md:grid-cols-3">
         {workflow.map((w, i) => (
@@ -118,7 +118,7 @@ const proof = [...proofItems, ...proofItems]; // doppelt, damit das Laufband auc
           <p class="label text-brand" data-reveal>Partner international</p>
           <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">Service vor Ort. <span class="accent">Weltweit.</span></h2>
         </div>
-        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">In den USA und in China sind unsere Partner direkt für Sie da – für Vertrieb, Service und Ersatzteile.</p>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">In den USA und in China sind unsere Partner direkt für Sie da – für Service und Ersatzteile.</p>
       </div>
       <div class="mt-16 grid gap-6 md:grid-cols-2">
         {partners.map((p, i) => (

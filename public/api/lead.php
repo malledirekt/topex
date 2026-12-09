@@ -1,6 +1,6 @@
 <?php
 /**
- * topex-systems – Kontaktformular
+ * topex systems – Kontaktformular
  * Schickt jede Anfrage als E-Mail an die in config.php hinterlegte Adresse.
  * config.php (Vorlage: config.sample.php) liegt nur auf dem Server – NICHT ins Git-Repository.
  */
@@ -62,9 +62,9 @@ $body = implode("\n", [
 ]);
 
 $clean = static fn(string $s): string => str_replace(["\r", "\n"], ' ', $s);
-$subject = 'Anfrage topex-systems: ' . $clean($name) . ($company ? ' (' . $clean($company) . ')' : '') . ($interest ? ' – ' . $clean($interest) : '');
+$subject = 'Anfrage topex systems: ' . $clean($name) . ($company ? ' (' . $clean($company) . ')' : '') . ($interest ? ' – ' . $clean($interest) : '');
 $headers = [
-  'From: topex-systems Website <' . $cfg['mail_from'] . '>',
+  'From: topex systems Website <' . $cfg['mail_from'] . '>',
   'Reply-To: =?UTF-8?B?' . base64_encode($clean($name)) . '?= <' . $email . '>',
   'MIME-Version: 1.0',
   'Content-Type: text/plain; charset=UTF-8',

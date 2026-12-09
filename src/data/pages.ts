@@ -16,7 +16,7 @@ export type SubPage = {
 };
 
 /* ---------------- PRODUKTE ----------------
-   Seit Nov. 2026 keine Produktseiten mehr: topex-systems bietet nur noch Service und Ersatzteile.
+   Seit Nov. 2026 keine Produktseiten mehr: topex systems bietet nur noch Service und Ersatzteile.
    Etiketten & Transferfolien laufen über die Partnerfirma Buday (Link in src/data/site.ts).
    Die früheren Produkt- und Unternehmensseiten liegen im Ordner _backup-vollsortiment-2026-11-19. */
 export const productPages: SubPage[] = [];
