@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { services, industries, workflow, partner, partners, faqs } from '../data/site';
+import { services, workflow, partner, partners, faqs } from '../data/site';
 
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
@@ -11,11 +11,6 @@ const description = 'Ihr Servicepartner für industrielle Kennzeichnung: Support
 
 const proofItems = ['Made in Germany', 'Ersatzteilvertrieb und Service weltweit', 'Support', 'Ersatzteile', 'Umbau von Bestandsanlagen'];
 const proof = [...proofItems, ...proofItems]; // doppelt, damit das Laufband auch auf breiten Bildschirmen gefüllt ist
-const applications = [
-  { img: '/img/branche-karosserie.webp', w: 400, h: 205, label: 'Automotive', title: 'Karosseriekennzeichnung' },
-  { img: '/img/branche-sensor.webp', w: 400, h: 205, label: 'Automotive', title: 'Kennzeichnung Abstandsregeltempomat' },
-  { img: '/img/branche-logistik.webp', w: 669, h: 474, label: 'Logistik & Transport', title: 'Rückverfolgbarkeit in der Lieferkette' },
-];
 ---
 <Base title={title} description={description} schema={[faqSchema]}>
 
@@ -66,46 +61,8 @@ const applications = [
     </div>
   </section>
 
-  <!-- BRANCHEN -->
-  <section id="branchen" class="bg-paper scroll-mt-20">
-    <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-7">
-          <p class="label text-brand" data-reveal>Branchen & Anwendungen</p>
-          <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">Vielfältige Einsatzbereiche. <span class="accent">Ein Anspruch.</span></h2>
-        </div>
-        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">Überall dort, wo Bauteile eindeutig, dauerhaft und prozesssicher gekennzeichnet werden müssen.</p>
-      </div>
-
-      <div class="mt-16 grid gap-6 md:grid-cols-3">
-        {applications.map((a, i) => (
-          <figure class="group" data-reveal style={`--d:${i * 0.08}s`}>
-            <div class="img-reveal relative aspect-[16/10] overflow-hidden bg-paper-3" data-reveal>
-              <img src={a.img} width={a.w} height={a.h} alt={a.title} loading="lazy" class="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
-            </div>
-            <figcaption class="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-4">
-              <span class="font-semibold">{a.title}</span>
-              <span class="label shrink-0 text-steel">{a.label}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
-      <div class="mt-14 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-        {industries.map((b, i) => (
-          <div class="group relative border-b border-r border-line p-7 transition-colors duration-500 hover:bg-lilac-soft" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
-            <span class="label text-steel group-hover:text-brand">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-8 text-xl font-semibold tracking-tight">{b.title}</h3>
-            <p class="mt-2 text-ink/60">{b.text}</p>
-            <span class="absolute bottom-0 left-0 h-[2px] w-0 bg-brand transition-all duration-700 group-hover:w-full"></span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- SERVICE -->
-  <section id="service" class="bg-paper-2 scroll-mt-20">
+  <section id="service" class="bg-paper scroll-mt-20">
     <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
@@ -116,7 +73,7 @@ const applications = [
       </div>
       <ol class="mt-16 grid gap-6 md:grid-cols-3">
         {workflow.map((w, i) => (
-          <li class="relative bg-white p-7 sm:p-8" data-reveal style={`--d:${i * 0.08}s`}>
+          <li class="relative border border-line bg-white p-7 sm:p-8" data-reveal style={`--d:${i * 0.08}s`}>
             <div class="flex items-center gap-3">
               <span class="flex h-10 w-10 items-center justify-center bg-brand font-mono text-sm text-white">{w.no}</span>
               {i < workflow.length - 1 && <span class="hidden h-px flex-1 bg-ink/15 lg:block"></span>}
@@ -130,7 +87,7 @@ const applications = [
   </section>
 
   <!-- PARTNER INTERNATIONAL -->
-  <section id="partner" class="bg-paper scroll-mt-20">
+  <section id="partner" class="bg-paper-2 scroll-mt-20">
     <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
@@ -162,7 +119,7 @@ const applications = [
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="bg-paper-2 scroll-mt-20">
+  <section id="faq" class="bg-paper scroll-mt-20">
     <div class="mx-auto grid max-w-[90rem] gap-x-16 gap-y-10 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-32">
       <div class="lg:col-span-4">
         <p class="label text-brand" data-reveal>FAQ</p>
