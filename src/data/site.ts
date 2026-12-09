@@ -12,7 +12,7 @@ export const site = {
   office: { street: 'Daimlerstraße 2', zip: '73268', city: 'Erkenbrechtsweiler', country: 'DE' },
   register: { court: 'Amtsgericht Stuttgart', number: 'HRB 808800' },
   duns: '317425485',
-  director: 'Sven Meinl',
+  director: 'Marc Brunner, Lucas Russo',
   shareholders: ['Marc Brunner', 'Lucas Russo'],
   // E-Mail-Adressen nach Zuständigkeit
   emails: [
