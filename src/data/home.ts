@@ -16,6 +16,11 @@ export const homeText = {
     servicesTextA: 'Vom Standard-Etikettenspender bis zur Sondermaschine: Wir liefern Service und Ersatzteile für Ihre Systeme. Etiketten und Verbrauchsmaterial erhalten Sie bei unserer Muttergesellschaft ',
     servicesTextB: '.',
     parentBadge: 'Muttergesellschaft: Buday',
+    // Info-Block Buday
+    budayLabel: 'Unsere Muttergesellschaft', budayH: 'Buday GmbH –', budayAccent: 'industrielle Klebelösungen.',
+    budayText: 'Neben Etiketten und Transferfolien bietet Buday industrielle Klebelösungen, Klebebänder und Antirutschlösungen – geprüft und abgestimmt auf Ihre Anwendung.',
+    budayItems: ['Industrielle Klebelösungen', 'Klebebänder', 'Antirutschlösungen'],
+    budayCta: 'Zu buday.com',
     // Branchen
     industriesLabel: 'Branchen & Anwendungen', industriesH: 'Vielfältige Einsatzbereiche.', industriesAccent: 'Ein Anspruch.',
     industriesText: 'Überall dort, wo Bauteile eindeutig, dauerhaft und prozesssicher gekennzeichnet werden müssen.',
@@ -43,6 +48,10 @@ export const homeText = {
     servicesTextA: 'From standard label dispensers to special machines: we provide service and spare parts for your systems. Labels and consumables are available from our parent company ',
     servicesTextB: '.',
     parentBadge: 'Parent company: Buday',
+    budayLabel: 'Our parent company', budayH: 'Buday GmbH –', budayAccent: 'industrial adhesive solutions.',
+    budayText: 'In addition to labels and transfer ribbons, Buday offers industrial adhesive solutions, adhesive tapes and anti-slip solutions – tested and matched to your application.',
+    budayItems: ['Industrial adhesive solutions', 'Adhesive tapes', 'Anti-slip solutions'],
+    budayCta: 'Go to buday.com',
     industriesLabel: 'Industries & applications', industriesH: 'Diverse applications.', industriesAccent: 'One standard.',
     industriesText: 'Wherever components need to be marked clearly, permanently and with process reliability.',
     workflowLabel: 'Service', workflowH: 'Success', workflowAccent: 'by system.',

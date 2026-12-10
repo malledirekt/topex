@@ -70,6 +70,24 @@ const proof = [...h.proof, ...h.proof]; // doppelt, damit das Laufband auch auf 
     </div>
   </section>
 
+  <!-- INFO-BLOCK BUDAY (Muttergesellschaft) – bewusst in Buday-Rot statt topex-Lila -->
+  <section id="buday" class="relative overflow-hidden bg-[linear-gradient(120deg,#9a1824_0%,#bf1e2e_60%,#c8343f_100%)] text-white scroll-mt-20" aria-label={h.budayLabel}>
+    <div class="grid-bg-dark absolute inset-0" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[90rem] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12 lg:py-20">
+      <div class="lg:col-span-7">
+        <p class="label text-white/75" data-reveal>{h.budayLabel}</p>
+        <h2 class="h-section mt-4 text-3xl sm:text-4xl lg:text-5xl" data-reveal style="--d:.08s">{h.budayH} <span class="font-light">{h.budayAccent}</span></h2>
+        <p class="mt-6 max-w-2xl text-lg text-white/85" data-reveal style="--d:.16s">{h.budayText}</p>
+      </div>
+      <div class="lg:col-span-5" data-reveal style="--d:.2s">
+        <ul class="grid border-l border-t border-white/30">
+          {h.budayItems.map((it) => <li class="flex items-center gap-3 border-b border-r border-white/30 bg-white/[.06] px-5 py-4 font-medium"><span class="h-1.5 w-1.5 shrink-0 bg-white"></span>{it}</li>)}
+        </ul>
+        <a href={partner.url} target="_blank" rel="noopener" class="btn mt-6 bg-white text-[#bf1e2e] hover:bg-white/90"><span>{h.budayCta}</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- BRANCHEN -->
   <section id="branchen" class="bg-paper scroll-mt-20">
     <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
