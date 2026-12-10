@@ -1,0 +1,177 @@
+---
+// Startseite in beiden Sprachen (DE: src/pages/index.astro, EN: src/pages/en/index.astro)
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import ContactSection from './ContactSection.astro';
+import { services, industries, workflow, partner, partners, faqs } from '../data/site';
+import { servicesEn, industriesEn, workflowEn, partnerScopeEn, faqsEn } from '../data/en';
+import { homeText } from '../data/home';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const h = homeText[lang];
+const svc = en ? servicesEn : services;
+const ind = en ? industriesEn : industries;
+const wf = en ? workflowEn : workflow;
+const prt = partners.map((p, i) => ({ ...p, scope: en ? partnerScopeEn[i] : p.scope }));
+const fq = en ? faqsEn : faqs;
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: en ? 'en' : 'de-DE', mainEntity: fq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const proof = [...h.proof, ...h.proof]; // doppelt, damit das Laufband auch auf breiten Bildschirmen gefüllt ist
+---
+<Base title={h.title} description={h.description} schema={[faqSchema]} lang={lang} translation={en ? '/' : '/en/'}>
+
+  <Hero lang={lang} />
+
+  <!-- PROOF-LAUFBAND -->
+  <section class="on-dark bg-ink py-6 text-white" aria-label={h.proofLabel}>
+    <div class="marquee overflow-hidden">
+      <div class="marquee-track">
+        {[...proof, ...proof].map((p) => (
+          <span class="label flex items-center gap-8 pr-8 whitespace-nowrap !text-[0.95rem] font-medium text-white">{p}<span class="h-2 w-2 bg-lilac"></span></span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen" class="bg-paper-2 scroll-mt-20">
+    <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-brand" data-reveal>{h.servicesLabel}</p>
+          <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">{h.servicesH} <span class="accent">{h.servicesAccent}</span></h2>
+        </div>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">{h.servicesTextA}<a href={partner.url} target="_blank" rel="noopener" class="font-semibold text-brand underline-offset-4 hover:underline">Buday</a>{h.servicesTextB}</p>
+      </div>
+
+      <div class="mt-16 grid gap-6 md:grid-cols-2">
+        {svc.map((p, i) => (
+          <article id={p.id} class="product-card group flex flex-col bg-white scroll-mt-24 shadow-[0_1px_0_rgb(18_19_23/.06)]" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-white">
+              <img src={p.img} alt={p.title} loading="lazy" class="media absolute inset-0 h-full w-full object-cover" />
+              <span class="label absolute left-5 top-5 bg-white/90 px-2 py-1 text-brand">{p.no}</span>
+              {p.external && <span class="label absolute right-5 top-5 bg-brand px-2 py-1 text-white">{h.parentBadge}</span>}
+            </div>
+            <div class="flex flex-1 flex-col p-7 sm:p-10">
+              <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">{p.title}</h3>
+              <p class="mt-2 font-medium text-brand">{p.claim}</p>
+              <p class="mt-4 text-ink/70">{p.text}</p>
+              <ul class="mt-6 grid gap-x-6 gap-y-2 border-t border-line pt-6 text-[0.95rem] text-ink/80 sm:grid-cols-2">
+                {p.items.map((it) => <li class="flex gap-2"><span class="mt-[0.55em] h-1 w-1 shrink-0 bg-brand"></span>{it}</li>)}
+              </ul>
+              <a href={p.href} target={p.external ? '_blank' : undefined} rel={p.external ? 'noopener' : undefined} class="mt-auto inline-flex items-center gap-2 pt-8 font-semibold transition-colors hover:text-brand">{p.cta} <span aria-hidden="true">{p.external ? '↗' : '→'}</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHEN -->
+  <section id="branchen" class="bg-paper scroll-mt-20">
+    <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-brand" data-reveal>{h.industriesLabel}</p>
+          <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">{h.industriesH} <span class="accent">{h.industriesAccent}</span></h2>
+        </div>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">{h.industriesText}</p>
+      </div>
+
+      <div class="mt-16 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        {ind.map((b, i) => (
+          <div class="group relative border-b border-r border-line p-7 transition-colors duration-500 hover:bg-lilac-soft" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+            <span class="label text-steel group-hover:text-brand">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-8 text-xl font-semibold tracking-tight">{b.title}</h3>
+            <p class="mt-2 text-ink/60">{b.text}</p>
+            <span class="absolute bottom-0 left-0 h-[2px] w-0 bg-brand transition-all duration-700 group-hover:w-full"></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="service" class="bg-paper-2 scroll-mt-20">
+    <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-brand" data-reveal>{h.workflowLabel}</p>
+          <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">{h.workflowH} <span class="accent">{h.workflowAccent}</span></h2>
+        </div>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">{h.workflowText}</p>
+      </div>
+      <ol class="mt-16 grid gap-6 md:grid-cols-3">
+        {wf.map((w, i) => (
+          <li class="relative bg-white p-7 sm:p-8" data-reveal style={`--d:${i * 0.08}s`}>
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center bg-brand font-mono text-sm text-white">{w.no}</span>
+              {i < wf.length - 1 && <span class="hidden h-px flex-1 bg-ink/15 lg:block"></span>}
+            </div>
+            <h3 class="mt-8 text-2xl font-bold tracking-tight">{w.title}</h3>
+            <p class="mt-3 text-ink/70">{w.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PARTNER INTERNATIONAL -->
+  <section id="partner" class="bg-paper scroll-mt-20">
+    <div class="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-brand" data-reveal>{h.partnersLabel}</p>
+          <h2 class="h-section mt-5 text-4xl sm:text-5xl lg:text-6xl" data-reveal style="--d:.08s">{h.partnersH} <span class="accent">{h.partnersAccent}</span></h2>
+        </div>
+        <p class="text-lg text-ink/65 lg:col-span-5" data-reveal style="--d:.16s">{h.partnersText}</p>
+      </div>
+      <div class="mt-16 grid gap-6 md:grid-cols-2">
+        {prt.map((p, i) => (
+          <article class="flex flex-col border border-line bg-white p-7 sm:p-10" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="label text-brand">{p.region}</span>
+            <h3 class="mt-6 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h3>
+            <p class="mt-1 text-ink/60">{p.sub}</p>
+            <p class="mt-4 font-medium text-brand">{p.scope}</p>
+            <address class="mt-6 border-t border-line pt-6 not-italic leading-relaxed text-ink/80">
+              {p.address.map((l) => <span class="block">{l}</span>)}
+            </address>
+            <dl class="mt-6 grid gap-x-6 gap-y-3 text-[0.95rem] sm:grid-cols-[auto_1fr]">
+              <dt class="label self-center text-steel">{h.pContact}</dt><dd class="text-ink/80">{p.contact}</dd>
+              <dt class="label self-center text-steel">{h.pEmail}</dt><dd><a href={`mailto:${p.email}`} class="text-ink/80 hover:text-brand">{p.email}</a></dd>
+              <dt class="label self-center text-steel">{h.pPhone}</dt><dd><a href={`tel:${p.tel}`} class="text-ink/80 hover:text-brand">{p.phone}</a></dd>
+            </dl>
+            {p.web && <a href={p.web} target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 pt-8 font-semibold transition-colors hover:text-brand">{p.webLabel} <span aria-hidden="true">↗</span></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-paper-2 scroll-mt-20">
+    <div class="mx-auto grid max-w-[90rem] gap-x-16 gap-y-10 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-32">
+      <div class="lg:col-span-4">
+        <p class="label text-brand" data-reveal>{h.faqLabel}</p>
+        <h2 class="h-section mt-5 text-4xl sm:text-5xl" data-reveal style="--d:.08s">{h.faqH} <span class="accent">{h.faqAccent}</span></h2>
+        <p class="mt-6 text-lg text-ink/65" data-reveal style="--d:.16s">{h.faqText}</p>
+      </div>
+      <div class="border-t border-line lg:col-span-8" data-reveal style="--d:.12s">
+        {fq.map((f) => (
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer items-start justify-between gap-6 py-5 text-lg font-semibold tracking-tight marker:content-none [&::-webkit-details-marker]:hidden hover:text-brand">
+              <span>{f.q}</span>
+              <span class="mt-0.5 shrink-0 text-2xl font-light leading-none text-brand transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-3xl pb-6 text-ink/70">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactSection lang={lang} />
+</Base>

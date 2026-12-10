@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { site, partner, partners, faqs } from '../data/site';
 import { servicePages } from '../data/pages';
+import { servicePagesEn } from '../data/en';
 
 export const GET: APIRoute = () => {
   const u = (path: string) => site.url + path;
@@ -32,6 +33,13 @@ export const GET: APIRoute = () => {
     '',
     '## Häufige Fragen',
     ...faqs.flatMap((f) => [`### ${f.q}`, f.a, '']),
+    '## English',
+    `English version of this website: ${u('/en/')}`,
+    '',
+    'topex systems GmbH is a service partner for industrial marking: support, spare parts and retrofit of existing topex labeling, laser and RFID systems, with spare parts sales and service worldwide. Labels and transfer ribbons are supplied by the parent company Buday GmbH.',
+    '',
+    ...servicePagesEn.map((p) => `- [${p.title}](${u(`/en/service/${p.slug}/`)}): ${p.intro}`),
+    '',
     '## Rechtliches',
     `- [Impressum](${u('/impressum/')})`,
     `- [Datenschutz](${u('/datenschutz/')})`,

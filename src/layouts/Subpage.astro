@@ -3,20 +3,23 @@ import Base from './Base.astro';
 import type { SubPage } from '../data/pages';
 import { site, mail } from '../data/site';
 import RepairForm from '../components/RepairForm.astro';
+import { ui, path, type Lang } from '../i18n';
 
-interface Props { page: SubPage; section: string; sectionHref: string; }
-const { page, section, sectionHref } = Astro.props;
+// lang/translation: Sprache und Pfad derselben Seite in der anderen Sprache (siehe Base.astro)
+interface Props { page: SubPage; section: string; sectionHref: string; lang?: Lang; translation?: string; }
+const { page, section, sectionHref, lang = 'de', translation } = Astro.props;
+const t = ui[lang];
 const title = `${page.title} – ${section} | topex systems`;
 const description = page.intro.slice(0, 155);
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} lang={lang} translation={translation}>
 
   <!-- TYPOGRAFISCHER HEADER (ohne Bild) -->
   <section class="relative overflow-hidden bg-paper">
     <div class="absolute inset-0 grid-bg opacity-60" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-[90rem] px-5 pt-36 pb-14 sm:px-8 lg:px-12 lg:pt-44 lg:pb-20">
-      <nav aria-label="Brotkrumen" class="label flex items-center gap-2 text-steel">
-        <a href="/" class="hover:text-brand">Start</a>
+      <nav aria-label={t.crumbs} class="label flex items-center gap-2 text-steel">
+        <a href={path(lang, '/')} class="hover:text-brand">{t.crumbHome}</a>
         <span aria-hidden="true">/</span>
         <a href={sectionHref} class="hover:text-brand">{section}</a>
         <span aria-hidden="true">/</span>
@@ -32,8 +35,8 @@ const description = page.intro.slice(0, 155);
   {page.modules && page.modules.length > 0 && (
     <section class="border-t border-line bg-paper-2">
       <div class="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <p class="label text-brand" data-reveal>Systeme & Module</p>
-        <h2 class="h-section mt-4 text-3xl sm:text-4xl" data-reveal style="--d:.06s">Das komplette Programm.</h2>
+        <p class="label text-brand" data-reveal>{t.modulesLabel}</p>
+        <h2 class="h-section mt-4 text-3xl sm:text-4xl" data-reveal style="--d:.06s">{t.modulesH}</h2>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {page.modules.map((m, i) => (
             <article class="product-card group flex flex-col bg-white shadow-[0_1px_0_rgb(18_19_23/.06)]" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
@@ -44,7 +47,7 @@ const description = page.intro.slice(0, 155);
               <div class="flex flex-1 flex-col p-6">
                 <h3 class="text-xl font-bold tracking-tight">{m.title}</h3>
                 <p class="mt-2 text-[0.95rem] text-ink/70">{m.text}</p>
-                <a href="/#kontakt" class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold transition-colors hover:text-brand">Anfragen <span aria-hidden="true">→</span></a>
+                <a href={path(lang, "/#kontakt")} class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold transition-colors hover:text-brand">{t.modulesCta} <span aria-hidden="true">→</span></a>
               </div>
             </article>
           ))}
@@ -60,16 +63,16 @@ const description = page.intro.slice(0, 155);
         <div class="space-y-14 lg:col-span-8">
           {page.form === 'reparatur' && (
             <div class="marks border border-brand/40 bg-lilac-soft/60 p-6 text-brand sm:p-8" data-reveal>
-              <p class="label">Einsendeadresse</p>
+              <p class="label">{t.shipLabel}</p>
               <p class="mt-3 text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">{site.legalName}<br />{site.office.street}<br />{site.office.zip} {site.office.city}</p>
-              <p class="mt-4 text-ink/75">Bitte senden Sie Geräte und Anlagen ausschließlich an diese Adresse – <strong>nicht</strong> an die Firmenadresse in Ditzingen.</p>
+              <p class="mt-4 text-ink/75">{t.shipNote}<strong>{t.shipNot}</strong>{t.shipNote2}</p>
             </div>
           )}
           {page.form === 'reparatur' && (
             <div data-reveal>
-              <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Reparatur anfragen</h2>
-              <div class="mt-6"><RepairForm /></div>
-              <p class="mt-4 text-sm text-ink/60">Fotos von sichtbaren Schäden senden Sie uns bitte per E-Mail an <a href={`mailto:${mail('service')}`} class="underline hover:text-brand">{mail('service')}</a>.</p>
+              <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{t.repairH}</h2>
+              <div class="mt-6"><RepairForm lang={lang} /></div>
+              <p class="mt-4 text-sm text-ink/60">{t.photosA}<a href={`mailto:${mail('service')}`} class="underline hover:text-brand">{mail('service')}</a>.</p>
             </div>
           )}
           {page.sections.map((s, i) => (
@@ -92,10 +95,10 @@ const description = page.intro.slice(0, 155);
         <!-- CTA-Spalte -->
         <aside class="lg:col-span-4">
           <div class="brand-gradient sticky top-28 p-8 text-white" data-reveal>
-            <p class="label text-white/75">Beratung</p>
-            <p class="mt-3 text-2xl font-light leading-tight tracking-tight">Fragen zu {page.title}?</p>
-            <p class="mt-4 text-white/80">Sprechen Sie mit uns – wir finden die passende Lösung für Ihre Anwendung.</p>
-            <a href="/#kontakt" class="btn mt-6 bg-white text-brand hover:bg-white/90"><span>Anfrage stellen</span><span class="arrow" aria-hidden="true">→</span></a>
+            <p class="label text-white/75">{t.asideLabel}</p>
+            <p class="mt-3 text-2xl font-light leading-tight tracking-tight">{t.asideQ} {page.title}?</p>
+            <p class="mt-4 text-white/80">{t.asideText}</p>
+            <a href={path(lang, '/#kontakt')} class="btn mt-6 bg-white text-brand hover:bg-white/90"><span>{t.cta}</span><span class="arrow" aria-hidden="true">→</span></a>
             <div class="mt-6 border-t border-white/20 pt-6 text-sm text-white/75">
               <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="block hover:text-white">{site.phoneDisplay}</a>
               <a href={`mailto:${site.email}`} class="block hover:text-white">{site.email}</a>
@@ -110,8 +113,8 @@ const description = page.intro.slice(0, 155);
   {page.certs && page.certs.length > 0 && (
     <section class="border-t border-line bg-paper-2">
       <div class="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <p class="label text-brand" data-reveal>Nachweise</p>
-        <h2 class="h-section mt-4 text-3xl sm:text-4xl" data-reveal style="--d:.06s">Zertifikate zum Download</h2>
+        <p class="label text-brand" data-reveal>{t.certsLabel}</p>
+        <h2 class="h-section mt-4 text-3xl sm:text-4xl" data-reveal style="--d:.06s">{t.certsH}</h2>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {page.certs.map((c, i) => (
             <div class="flex flex-col border border-line bg-white p-6" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
@@ -133,8 +136,8 @@ const description = page.intro.slice(0, 155);
   {page.gallery && page.gallery.length > 0 && (
     <section class="border-t border-line bg-paper-2">
       <div class="mx-auto max-w-[90rem] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <p class="label text-brand" data-reveal>Im Überblick</p>
-        <h2 class="h-section mt-4 text-3xl sm:text-4xl" data-reveal style="--d:.06s">Anwendungen</h2>
+        <p class="label text-brand" data-reveal>{t.galleryLabel}</p>
+        <h2 class="h-section mt-4 text-3xl sm:text-4xl" data-reveal style="--d:.06s">{t.galleryH}</h2>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {page.gallery.map((g, i) => (
             <figure class="group" data-reveal style={`--d:${(i % 3) * 0.06}s`}>

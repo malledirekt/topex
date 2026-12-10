@@ -1,8 +1,13 @@
 ---
-// Hero mit Bild-Slider (Überblenden + Ken-Burns-Zoom) und klickbaren Kapiteln.
+// Hero mit Bild-Slider (Überblenden + Ken-Burns-Zoom).
+import { homeText } from '../data/home';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang; }
+const { lang = 'de' } = Astro.props;
+const h = homeText[lang];
 const slides = [
-  { img: '/img/hero-etikettiersystem.webp', w: 1100, h: 600, origin: '70% 40%', no: '01', title: 'Druck- & Etikettiersysteme', sub: 'Serie 7000 · Thermo-Transfer' },
-  { img: '/img/hero-sondermaschine.webp', w: 720, h: 568, origin: '40% 50%', no: '02', title: 'Sondermaschinen', sub: 'Projektspezifisch · integriert in Ihre Linie' },
+  { img: '/img/hero-etikettiersystem.webp', w: 1100, h: 600, origin: '70% 40%', title: h.heroAlt[0] },
+  { img: '/img/hero-sondermaschine.webp', w: 720, h: 568, origin: '40% 50%', title: h.heroAlt[1] },
 ];
 ---
 <section id="hero" class="relative overflow-hidden bg-paper pt-20" data-dur="6500">
@@ -22,16 +27,16 @@ const slides = [
     <!-- Text -->
     <div class="relative mx-auto max-w-[90rem] px-5 pb-12 pt-10 sm:px-8 lg:px-12 lg:pb-24 lg:pt-20">
       <div class="lg:max-w-[40rem]">
-        <p class="label text-brand" data-reveal>Service für industrielle Kennzeichnung</p>
+        <p class="label text-brand" data-reveal>{h.heroLabel}</p>
         <h1 class="h-display mt-6 text-[2.7rem] sm:text-6xl xl:text-[5.2rem]" data-reveal style="--d:.08s">
-          Kennzeichnen.<br />Identifizieren.<br /><span class="accent">Automatisiert.</span>
+          {h.heroH[0]}<br />{h.heroH[1]}<br /><span class="accent">{h.heroH[2]}</span>
         </h1>
         <p class="mt-8 max-w-lg text-lg text-ink/70 sm:text-xl" data-reveal style="--d:.16s">
-          Support, Ersatzteile und Umbau für Ihre Etikettier-, Laser- und RFID-Systeme – damit Ihre Bestandsanlagen zuverlässig im Betrieb bleiben.
+          {h.heroText}
         </p>
         <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--d:.24s">
-          <a href="#kontakt" class="btn btn-primary"><span>Anfrage stellen</span><span class="arrow" aria-hidden="true">→</span></a>
-          <a href="#leistungen" class="btn btn-ghost"><span>Leistungen ansehen</span></a>
+          <a href="#kontakt" class="btn btn-primary"><span>{h.heroCta}</span><span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#leistungen" class="btn btn-ghost"><span>{h.heroCta2}</span></a>
         </div>
       </div>
     </div>

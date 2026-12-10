@@ -1,92 +1,118 @@
 ---
-// Reparatur-Anfrage (nach Vorbild topex.de) – sendet wie das Kontaktformular an /api/lead.php
+// Reparatur-Anfrage (nach Vorbild topex.de) – sendet wie das Kontaktformular an /api/lead.php.
+// Auswahlwerte bleiben deutsch (für die E-Mail ans Team), angezeigt wird die Sprache der Seite.
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang; }
+const { lang = 'de' } = Astro.props;
+const en = lang === 'en';
 const field = 'w-full border border-ink/15 bg-white px-4 py-3.5 text-ink placeholder:text-ink/35 outline-none transition-colors focus:border-brand';
 
 // Was eingesendet wird → auswählbare Typen und ob eine Seriennummer abgefragt wird.
 // Leere Typenliste = freies Textfeld.
 const devices = [
-  { label: 'topex Drucker', models: ['7054', '7108', '7162'], serial: false },
-  { label: 'topex Spender', models: ['7054', '7108', '7162'], serial: false },
-  { label: 'Tischdrucker (Zebra / Honeywell / …)', models: [], serial: false },
-  { label: 'Steuerung', models: ['7100', '7200', '7250'], serial: true },
-  { label: 'Laser und Laserzubehör', models: [], serial: true },
-  { label: 'Thermoleiste', models: ['7054', '7108', '7162'], serial: true },
-  { label: 'Anderes', models: [], serial: true },
-];
+  { value: 'topex Drucker', en: 'topex printer', models: ['7054', '7108', '7162'], serial: false },
+  { value: 'topex Spender', en: 'topex dispenser', models: ['7054', '7108', '7162'], serial: false },
+  { value: 'Tischdrucker (Zebra / Honeywell / …)', en: 'Benchtop printer (Zebra / Honeywell / …)', models: [], serial: false },
+  { value: 'Steuerung', en: 'Controller', models: ['7100', '7200', '7250'], serial: true },
+  { value: 'Laser und Laserzubehör', en: 'Laser and laser accessories', models: [], serial: true },
+  { value: 'Thermoleiste', en: 'Thermal print head', models: ['7054', '7108', '7162'], serial: true },
+  { value: 'Anderes', en: 'Other', models: [], serial: true },
+].map((d) => ({ value: d.value, label: en ? d.en : d.value, models: d.models, serial: d.serial }));
 
-const help = [
-  {
-    id: 'help-serial',
-    title: 'Wo finde ich die Seriennummer?',
-    img: '/img/typenschild-steuerung.jpg',
-    alt: 'Typenschild einer Steuerung mit markierter Seriennummer (SN)',
-    text: 'Die Seriennummer steht als „SN" auf dem Typenschild des Bauteils – zum Beispiel an Steuerung, Laser, Optik oder Thermoleiste.',
-  },
-  {
-    id: 'help-plant',
-    title: 'Wo finde ich die Anlagen- oder Maschinennummer?',
-    img: '/img/typenschild-anlage.jpg',
-    alt: 'Typenschilder von Drucker und Spender mit markierter Maschinen-Nr.',
-    text: 'Die Nummer steht als „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender. Bei Teilen einer Anlage (Laser, Thermoleiste, Steuerung usw.) tragen Sie bitte die Nummer der Anlage ein, in der die Teile verbaut sind.',
-  },
-];
+const t = en
+  ? {
+      company: 'Company', name: 'Contact person *', street: 'Street, number', city: 'Postcode, city', email: 'Email *', phone: 'Phone',
+      ref: 'Reference number', refPh: 'Your reference, order or internal case number (if available)',
+      what: 'What would you like to send in?', product: 'Product', type: 'Type', choose: 'Please select', chooseFirst: 'Select a product first',
+      chooseType: (l: string) => `Select ${l.charAt(0).toLowerCase() + l.slice(1)} …`, other: 'Other', otherLabel: 'Type / designation', otherPh: 'Manufacturer, type or designation',
+      serial: 'Serial no.', plant: 'Machine no.', where: 'Where do I find this?',
+      message: 'Fault description *', messagePh: 'What is not working? Is there any visible damage?',
+      consentA: 'I agree that my details will be used to process my inquiry. More in the ', consentLink: 'privacy policy (German)', consentB: '. *',
+      submit: 'Request repair', close: 'Close', interest: 'Repair request',
+      status: { required: 'Please fill in all required fields (*).', sending: 'Sending …', ok: 'Thank you! We will get back to you shortly.', fail: 'Unfortunately, that did not work. Please call us or send us an email.', offline: 'No connection. Please try again.' },
+    }
+  : {
+      company: 'Firma', name: 'Ansprechpartner *', street: 'Straße, Hausnummer', city: 'PLZ, Ort', email: 'E-Mail *', phone: 'Telefon',
+      ref: 'Bezugsnummer', refPh: 'Ihre Referenz-, Bestell- oder interne Vorgangsnummer (falls vorhanden)',
+      what: 'Was möchten Sie einsenden?', product: 'Produkt', type: 'Typ', choose: 'Bitte wählen', chooseFirst: 'Zuerst Produkt wählen',
+      chooseType: (l: string) => `${l} auswählen …`, other: 'Andere', otherLabel: 'Typ / Bezeichnung', otherPh: 'Hersteller, Typ oder Bezeichnung',
+      serial: 'Seriennr.', plant: 'Anlagen- oder Maschinennr.', where: 'Wo finde ich das?',
+      message: 'Fehlerbeschreibung *', messagePh: 'Was funktioniert nicht? Sind sichtbare Schäden zu erkennen?',
+      consentA: 'Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der ', consentLink: 'Datenschutzerklärung', consentB: '. *',
+      submit: 'Reparatur anfragen', close: 'Schließen', interest: 'Reparatur-Anfrage',
+      status: { required: 'Bitte füllen Sie alle Pflichtfelder (*) aus.', sending: 'Wird gesendet …', ok: 'Vielen Dank! Wir melden uns in Kürze bei Ihnen.', fail: 'Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie eine E-Mail.', offline: 'Keine Verbindung. Bitte versuchen Sie es erneut.' },
+    };
+// Texte für das Skript (Auswahllisten)
+const js = { chooseFirst: t.chooseFirst, chooseType: devices.map((d) => t.chooseType(d.label)), other: t.other, status: t.status };
+
+const help = en
+  ? [
+      { id: 'help-serial', title: 'Where do I find the serial number?', img: '/img/typenschild-steuerung.jpg', alt: 'Nameplate of a controller with the serial number (SN) highlighted', text: 'The serial number is marked "SN" on the nameplate of the component – for example on the controller, laser, optics or thermal print head.' },
+      { id: 'help-plant', title: 'Where do I find the machine number?', img: '/img/typenschild-anlage.jpg', alt: 'Nameplates of printer and dispenser with the machine number (Maschinen-Nr.) highlighted', text: 'The number is marked "Maschinen-Nr." on the nameplate of the printer or dispenser. For parts of a larger system (laser, thermal print head, controller etc.), please enter the number of the system in which the parts are installed.' },
+    ]
+  : [
+      { id: 'help-serial', title: 'Wo finde ich die Seriennummer?', img: '/img/typenschild-steuerung.jpg', alt: 'Typenschild einer Steuerung mit markierter Seriennummer (SN)', text: 'Die Seriennummer steht als „SN" auf dem Typenschild des Bauteils – zum Beispiel an Steuerung, Laser, Optik oder Thermoleiste.' },
+      { id: 'help-plant', title: 'Wo finde ich die Anlagen- oder Maschinennummer?', img: '/img/typenschild-anlage.jpg', alt: 'Typenschilder von Drucker und Spender mit markierter Maschinen-Nr.', text: 'Die Nummer steht als „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender. Bei Teilen einer Anlage (Laser, Thermoleiste, Steuerung usw.) tragen Sie bitte die Nummer der Anlage ein, in der die Teile verbaut sind.' },
+    ];
 const infoBtn = 'inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-medium text-brand underline-offset-4 hover:underline';
+const infoIcon = 'flex h-5 w-5 items-center justify-center rounded-full border border-brand text-[0.7rem] font-semibold leading-none';
 ---
-<form id="repair-form" class="marks relative border border-line bg-white p-6 text-brand shadow-[0_30px_80px_-40px_rgb(18_19_23/.35)] sm:p-10" action="/api/lead.php" method="post" novalidate data-devices={JSON.stringify(devices)}>
+<form id="repair-form" class="marks relative border border-line bg-white p-6 text-brand shadow-[0_30px_80px_-40px_rgb(18_19_23/.35)] sm:p-10" action="/api/lead.php" method="post" novalidate data-devices={JSON.stringify(devices)} data-text={JSON.stringify(js)}>
   <input type="hidden" name="interest" value="Reparatur-Anfrage" />
+  <input type="hidden" name="lang" value={lang} />
 
   <!-- Absender -->
   <div class="grid gap-5 text-ink sm:grid-cols-2">
-    <label class="block"><span class="label text-steel">Firma</span><input name="company" autocomplete="organization" class={`mt-2 ${field}`} /></label>
-    <label class="block"><span class="label text-steel">Ansprechpartner *</span><input name="name" required autocomplete="name" class={`mt-2 ${field}`} /></label>
-    <label class="block"><span class="label text-steel">Straße, Hausnummer</span><input name="street" autocomplete="street-address" class={`mt-2 ${field}`} /></label>
-    <label class="block"><span class="label text-steel">PLZ, Ort</span><input name="city" autocomplete="off" class={`mt-2 ${field}`} /></label>
-    <label class="block"><span class="label text-steel">E-Mail *</span><input name="email" type="email" required autocomplete="email" class={`mt-2 ${field}`} /></label>
-    <label class="block"><span class="label text-steel">Telefon</span><input name="phone" type="tel" autocomplete="tel" class={`mt-2 ${field}`} /></label>
-    <label class="block sm:col-span-2"><span class="label text-steel">Bezugsnummer</span><input name="ref" class={`mt-2 ${field}`} placeholder="Ihre Referenz-, Bestell- oder interne Vorgangsnummer (falls vorhanden)" /></label>
+    <label class="block"><span class="label text-steel">{t.company}</span><input name="company" autocomplete="organization" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">{t.name}</span><input name="name" required autocomplete="name" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">{t.street}</span><input name="street" autocomplete="street-address" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">{t.city}</span><input name="city" autocomplete="off" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">{t.email}</span><input name="email" type="email" required autocomplete="email" class={`mt-2 ${field}`} /></label>
+    <label class="block"><span class="label text-steel">{t.phone}</span><input name="phone" type="tel" autocomplete="tel" class={`mt-2 ${field}`} /></label>
+    <label class="block sm:col-span-2"><span class="label text-steel">{t.ref}</span><input name="ref" class={`mt-2 ${field}`} placeholder={t.refPh} /></label>
   </div>
 
   <!-- Gerät -->
-  <h3 class="mt-10 border-t border-line pt-8 text-xl font-bold tracking-tight text-ink">Was möchten Sie einsenden?</h3>
+  <h3 class="mt-10 border-t border-line pt-8 text-xl font-bold tracking-tight text-ink">{t.what}</h3>
   <div class="mt-5 grid gap-5 text-ink sm:grid-cols-2">
-    <label class="block"><span class="label text-steel">Produkt</span>
+    <label class="block"><span class="label text-steel">{t.product}</span>
       <select name="device" id="rf-device" class={`mt-2 ${field} appearance-none`}>
-        <option value="">Bitte wählen</option>
-        {devices.map((d) => <option>{d.label}</option>)}
+        <option value="">{t.choose}</option>
+        {devices.map((d) => <option value={d.value}>{d.label}</option>)}
       </select>
     </label>
-    <label class="block" id="rf-model-wrap"><span class="label text-steel">Typ</span>
+    <label class="block" id="rf-model-wrap"><span class="label text-steel">{t.type}</span>
       <select name="model" id="rf-model" class={`mt-2 ${field} appearance-none`} disabled>
-        <option value="">Zuerst Produkt wählen</option>
+        <option value="">{t.chooseFirst}</option>
       </select>
     </label>
-    <label class="block sm:col-span-2" id="rf-other-wrap" hidden><span class="label text-steel" id="rf-other-label">Typ / Bezeichnung</span><input name="model_other" id="rf-other" class={`mt-2 ${field}`} placeholder="Hersteller, Typ oder Bezeichnung" /></label>
+    <label class="block sm:col-span-2" id="rf-other-wrap" hidden><span class="label text-steel">{t.otherLabel}</span><input name="model_other" id="rf-other" class={`mt-2 ${field}`} placeholder={t.otherPh} /></label>
 
     <div id="rf-serial-wrap">
       <div class="flex items-end justify-between gap-3">
-        <label for="rf-serial" class="label text-steel">Seriennr.</label>
-        <button type="button" class={infoBtn} data-help="help-serial"><span class="flex h-5 w-5 items-center justify-center rounded-full border border-brand text-[0.7rem] font-semibold leading-none" aria-hidden="true">i</span>Wo finde ich das?</button>
+        <label for="rf-serial" class="label text-steel">{t.serial}</label>
+        <button type="button" class={infoBtn} data-help="help-serial"><span class={infoIcon} aria-hidden="true">i</span>{t.where}</button>
       </div>
       <input name="serial" id="rf-serial" class={`mt-2 ${field}`} />
     </div>
     <div>
       <div class="flex items-end justify-between gap-3">
-        <label for="rf-plant" class="label text-steel">Anlagen- oder Maschinennr.</label>
-        <button type="button" class={infoBtn} data-help="help-plant"><span class="flex h-5 w-5 items-center justify-center rounded-full border border-brand text-[0.7rem] font-semibold leading-none" aria-hidden="true">i</span>Wo finde ich das?</button>
+        <label for="rf-plant" class="label text-steel">{t.plant}</label>
+        <button type="button" class={infoBtn} data-help="help-plant"><span class={infoIcon} aria-hidden="true">i</span>{t.where}</button>
       </div>
       <input name="plant" id="rf-plant" class={`mt-2 ${field}`} />
     </div>
 
-    <label class="block sm:col-span-2"><span class="label text-steel">Fehlerbeschreibung *</span><textarea name="message" rows="6" required class={`mt-2 ${field} resize-y`} placeholder="Was funktioniert nicht? Sind sichtbare Schäden zu erkennen?"></textarea></label>
+    <label class="block sm:col-span-2"><span class="label text-steel">{t.message}</span><textarea name="message" rows="6" required class={`mt-2 ${field} resize-y`} placeholder={t.messagePh}></textarea></label>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
     <input type="hidden" name="t" value="0" />
     <label class="flex items-start gap-3 text-sm text-ink/65 sm:col-span-2">
       <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-[#832181]" />
-      <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="/datenschutz/" class="underline hover:text-brand">Datenschutzerklärung</a>. *</span>
+      <span>{t.consentA}<a href="/datenschutz/" class="underline hover:text-brand">{t.consentLink}</a>{t.consentB}</span>
     </label>
   </div>
   <div class="mt-8 flex flex-wrap items-center gap-5">
-    <button type="submit" class="btn btn-primary"><span>Reparatur anfragen</span><span class="arrow" aria-hidden="true">→</span></button>
+    <button type="submit" class="btn btn-primary"><span>{t.submit}</span><span class="arrow" aria-hidden="true">→</span></button>
     <p id="repair-status" class="text-sm text-ink/70" role="status" aria-live="polite"></p>
   </div>
 </form>
@@ -96,7 +122,7 @@ const infoBtn = 'inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-me
   <dialog id={h.id} data-lenis-prevent class="m-auto w-[min(92vw,40rem)] border border-line bg-white p-0 text-ink shadow-[0_30px_80px_-20px_rgb(18_19_23/.5)] backdrop:bg-ink/60">
     <div class="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
       <h3 class="text-lg font-bold tracking-tight">{h.title}</h3>
-      <button type="button" data-close class="flex h-9 w-9 shrink-0 items-center justify-center border border-ink/15 text-xl leading-none hover:border-brand hover:text-brand" aria-label="Schließen">×</button>
+      <button type="button" data-close class="flex h-9 w-9 shrink-0 items-center justify-center border border-ink/15 text-xl leading-none hover:border-brand hover:text-brand" aria-label={t.close}>×</button>
     </div>
     <div class="p-6">
       <img src={h.img} alt={h.alt} width="566" height="425" loading="lazy" class="h-auto w-full border border-line" />
@@ -109,8 +135,9 @@ const infoBtn = 'inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-me
   const form = document.getElementById('repair-form') as HTMLFormElement | null;
   if (form) {
     // --- Typ-Auswahl abhängig vom gewählten Produkt ---
-    type Device = { label: string; models: string[]; serial: boolean };
+    type Device = { value: string; label: string; models: string[]; serial: boolean };
     const devices: Device[] = JSON.parse(form.dataset.devices || '[]');
+    const txt = JSON.parse(form.dataset.text || '{}');
     const device = document.getElementById('rf-device') as HTMLSelectElement;
     const model = document.getElementById('rf-model') as HTMLSelectElement;
     const modelWrap = document.getElementById('rf-model-wrap')!;
@@ -120,20 +147,22 @@ const infoBtn = 'inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-me
     const serial = document.getElementById('rf-serial') as HTMLInputElement;
 
     const syncOther = () => {
-      const d = devices.find((x) => x.label === device.value);
+      const d = devices.find((x) => x.value === device.value);
       const free = !!d && (d.models.length === 0 || model.value === 'Andere');
       otherWrap.hidden = !free;
       if (!free) other.value = '';
     };
     const syncDevice = () => {
-      const d = devices.find((x) => x.label === device.value);
+      const i = devices.findIndex((x) => x.value === device.value);
+      const d = devices[i];
       model.innerHTML = '';
       if (!d) {
-        model.add(new Option('Zuerst Produkt wählen', ''));
+        model.add(new Option(txt.chooseFirst, ''));
         model.disabled = true; modelWrap.hidden = false;
       } else if (d.models.length) {
-        model.add(new Option(`${d.label} auswählen …`, ''));
-        [...d.models, 'Andere'].forEach((m) => model.add(new Option(m, m)));
+        model.add(new Option(txt.chooseType[i], ''));
+        d.models.forEach((m) => model.add(new Option(m, m)));
+        model.add(new Option(txt.other, 'Andere'));
         model.disabled = false; modelWrap.hidden = false;
       } else {
         model.disabled = true; modelWrap.hidden = true;
@@ -160,18 +189,19 @@ const infoBtn = 'inline-flex shrink-0 items-center gap-1.5 text-[0.8rem] font-me
     // --- Absenden ---
     const started = Date.now();
     const status = document.getElementById('repair-status')!;
+    const msg = txt.status;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) { status.textContent = 'Bitte füllen Sie alle Pflichtfelder (*) aus.'; form.reportValidity(); return; }
+      if (!form.checkValidity()) { status.textContent = msg.required; form.reportValidity(); return; }
       (form.elements.namedItem('t') as HTMLInputElement).value = String(Date.now() - started);
       const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
-      btn.disabled = true; status.textContent = 'Wird gesendet …';
+      btn.disabled = true; status.textContent = msg.sending;
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok) { form.reset(); status.textContent = 'Vielen Dank! Wir melden uns in Kürze bei Ihnen.'; }
-        else status.textContent = 'Das hat leider nicht geklappt. Bitte rufen Sie uns an oder schreiben Sie eine E-Mail.';
-      } catch { status.textContent = 'Keine Verbindung. Bitte versuchen Sie es erneut.'; }
+        if (res.ok && data.ok) { form.reset(); status.textContent = msg.ok; }
+        else status.textContent = msg.fail;
+      } catch { status.textContent = msg.offline; }
       btn.disabled = false;
     });
   }

@@ -1,0 +1,10 @@
+---
+import Subpage from '../../../layouts/Subpage.astro';
+import { servicePagesEn } from '../../../data/en';
+import { serviceHref } from '../../../i18n';
+export function getStaticPaths() {
+  return servicePagesEn.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Subpage page={page} section="Service" sectionHref="/en/service/support/" lang="en" translation={serviceHref('de', page.deSlug)} />
