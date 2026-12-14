@@ -171,6 +171,7 @@ export function impressumMarkdown(): string {
     '',
     `- Registergericht: ${site.register.court}`,
     `- Registernummer: ${site.register.number}`,
+    `- Steuernummer: ${site.taxNumber}`,
     `- D-U-N-S® Nummer: ${site.duns}`,
     '',
     '## Kontakt',

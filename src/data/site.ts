@@ -13,7 +13,8 @@ export const site = {
   register: { court: 'Amtsgericht Stuttgart', number: 'HRB 808800' },
   duns: '317425485',
   director: 'Marc Brunner, Lucas Russo',
-  shareholders: ['Marc Brunner', 'Lucas Russo'],
+  shareholders: ['Buday GmbH', 'Marc Brunner', 'Lucas Russo', 'Sarah Schempp'],
+  taxNumber: '70070 / 14730',
   // E-Mail-Adressen nach Zuständigkeit
   emails: [
     { key: 'info', label: 'Allgemein', address: 'info@topex-systems.com' },
