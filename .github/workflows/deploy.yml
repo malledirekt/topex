@@ -1,8 +1,10 @@
 # Automatisches Hochladen auf den Live-Server (domainfactory / cPanel)
-# Bei jedem Push auf main: Website bauen und per FTPS nach public_html/topex-systems.com laden.
+# Bei jedem Push auf main: Website bauen und per FTP nach public_html/topex-systems.com laden.
+# Hinweis: einfaches FTP ist unverschlüsselt. Sobald der echte Servername bekannt ist, auf ftps umstellen.
 #
 # Einmalig in GitHub hinterlegen (Repository › Settings › Secrets and variables › Actions):
-#   FTP_SERVER    z. B. der Servername aus cPanel (oder topex-systems.com)
+#   FTP_SERVER    IP-Adresse des cPanel-Servers: 92.204.19.77
+#                 (der im cPanel angezeigte Name ftp.df-….dummy ist nur ein Platzhalter)
 #   FTP_USERNAME  FTP-Konto aus cPanel, das nur auf public_html/topex-systems.com zugreift
 #   FTP_PASSWORD  Passwort dieses FTP-Kontos
 #
@@ -36,13 +38,13 @@ jobs:
       # _headers gilt nur für die Cloudflare-Vorschau
       - run: rm -f dist/_headers
 
-      - name: Per FTPS hochladen
+      - name: Per FTP hochladen
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           local-dir: ./dist/
           server-dir: ./
           exclude: |
