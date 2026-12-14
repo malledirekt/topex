@@ -1,0 +1,118 @@
+---
+// Cookie-Einwilligung (eigene Lösung, kein Fremdanbieter) mit Google Consent Mode v2.
+// Erscheint nur, wenn in src/data/site.ts eine gtmId oder ga4Id eingetragen ist.
+// Vor der Zustimmung wird nichts von Google geladen.
+import { site } from '../data/site';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang; }
+const { lang = 'de' } = Astro.props;
+const active = Boolean(site.gtmId || site.ga4Id);
+const t = lang === 'en'
+  ? {
+      title: 'Cookies & privacy',
+      text: 'We use cookies and similar technologies to measure how our website is used and to improve our advertising. You decide which ones you allow. You can change your choice at any time via “Cookie settings” in the footer.',
+      more: 'Privacy policy (German)',
+      necessary: 'Necessary', necessaryText: 'Required for the website to work. Always active.',
+      stats: 'Statistics', statsText: 'Anonymous evaluation of visits (Google Analytics).',
+      marketing: 'Marketing', marketingText: 'Measuring the success of advertising (e.g. Google Ads).',
+      all: 'Accept all', only: 'Necessary only', save: 'Save selection', settings: 'Settings',
+    }
+  : {
+      title: 'Cookies & Datenschutz',
+      text: 'Wir nutzen Cookies und ähnliche Technologien, um zu messen, wie unsere Website genutzt wird, und um unsere Werbung zu verbessern. Sie entscheiden, was Sie erlauben. Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich ändern.',
+      more: 'Datenschutzerklärung',
+      necessary: 'Notwendig', necessaryText: 'Für den Betrieb der Website erforderlich. Immer aktiv.',
+      stats: 'Statistik', statsText: 'Auswertung der Besuche (Google Analytics).',
+      marketing: 'Marketing', marketingText: 'Erfolgsmessung von Werbung (z. B. Google Ads).',
+      all: 'Alle akzeptieren', only: 'Nur notwendige', save: 'Auswahl speichern', settings: 'Einstellungen',
+    };
+const cfg = { gtm: site.gtmId, ga4: site.ga4Id };
+---
+{active && (
+  <>
+    <script is:inline define:vars={{ cfg }}>
+      // Consent Mode v2: Standard = abgelehnt, bis eine Wahl gespeichert ist
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      window.__consentCfg = cfg;
+    </script>
+
+    <div id="consent" hidden role="dialog" aria-modal="false" aria-labelledby="consent-title" class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-xl border border-line bg-white p-6 text-ink shadow-[0_30px_80px_-20px_rgb(18_19_23/.45)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:p-7">
+      <p id="consent-title" class="text-lg font-bold tracking-tight">{t.title}</p>
+      <p class="mt-3 text-[0.95rem] text-ink/70">{t.text}{' '}<a href="/datenschutz/" class="underline hover:text-brand">{t.more}</a></p>
+
+      <div id="consent-details" hidden class="mt-5 space-y-3 border-t border-line pt-5 text-[0.95rem]">
+        <label class="flex items-start gap-3"><input type="checkbox" checked disabled class="mt-1 h-4 w-4 accent-[#832181]" /><span><strong>{t.necessary}</strong><br /><span class="text-ink/60">{t.necessaryText}</span></span></label>
+        <label class="flex items-start gap-3"><input type="checkbox" id="c-stats" class="mt-1 h-4 w-4 accent-[#832181]" /><span><strong>{t.stats}</strong><br /><span class="text-ink/60">{t.statsText}</span></span></label>
+        <label class="flex items-start gap-3"><input type="checkbox" id="c-marketing" class="mt-1 h-4 w-4 accent-[#832181]" /><span><strong>{t.marketing}</strong><br /><span class="text-ink/60">{t.marketingText}</span></span></label>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <button type="button" data-c="all" class="btn btn-primary !py-3 !px-4 text-sm"><span>{t.all}</span></button>
+        <button type="button" data-c="only" class="btn btn-ghost !py-3 !px-4 text-sm"><span>{t.only}</span></button>
+        <button type="button" data-c="settings" class="btn btn-ghost !py-3 !px-4 text-sm"><span>{t.settings}</span></button>
+        <button type="button" data-c="save" hidden class="btn btn-ghost !py-3 !px-4 text-sm"><span>{t.save}</span></button>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var KEY = 'tx-consent-v1';
+        var cfg = window.__consentCfg || {};
+        var box = document.getElementById('consent');
+        var details = document.getElementById('consent-details');
+        var cStats = document.getElementById('c-stats');
+        var cMkt = document.getElementById('c-marketing');
+        var loaded = false;
+
+        function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+        function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+
+        function load() {
+          if (loaded) return; loaded = true;
+          var s = document.createElement('script'); s.async = true;
+          if (cfg.gtm) {
+            window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+            s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.gtm);
+          } else if (cfg.ga4) {
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4);
+            gtag('js', new Date()); gtag('config', cfg.ga4);
+          }
+          document.head.appendChild(s);
+        }
+
+        function apply(v) {
+          var g = function (b) { return b ? 'granted' : 'denied'; };
+          gtag('consent', 'update', { analytics_storage: g(v.stats), ad_storage: g(v.marketing), ad_user_data: g(v.marketing), ad_personalization: g(v.marketing) });
+          if (v.stats || v.marketing) load();
+        }
+
+        function show(withDetails) {
+          var v = read();
+          cStats.checked = !!(v && v.stats); cMkt.checked = !!(v && v.marketing);
+          details.hidden = !withDetails;
+          box.querySelector('[data-c="save"]').hidden = !withDetails;
+          box.querySelector('[data-c="settings"]').hidden = !!withDetails;
+          box.hidden = false;
+        }
+        function choose(v) { v.ts = Date.now(); write(v); apply(v); box.hidden = true; }
+
+        box.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-c]'); if (!b) return;
+          var c = b.getAttribute('data-c');
+          if (c === 'all') choose({ stats: true, marketing: true });
+          else if (c === 'only') choose({ stats: false, marketing: false });
+          else if (c === 'settings') show(true);
+          else if (c === 'save') choose({ stats: cStats.checked, marketing: cMkt.checked });
+        });
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('[data-consent-open]')) { e.preventDefault(); show(true); }
+        });
+
+        var saved = read();
+        if (saved) apply(saved); else show(false);
+      })();
+    </script>
+  </>
+)}

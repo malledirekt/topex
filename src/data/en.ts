@@ -75,7 +75,7 @@ export const faqsEn = [
 
 export const servicePagesEn: (SubPage & { deSlug: string })[] = [
   {
-    deSlug: 'support', slug: 'support', nav: 'Support', title: 'Support',
+    deSlug: 'support', slug: 'support', description: 'Support for topex labeling, laser and RFID systems: technical hotline, remote support, maintenance, repairs and training – directly from topex systems.', nav: 'Support', title: 'Support',
     claim: 'Service you can rely on.',
     intro: 'Our service team supports you with malfunctions and all questions about the operation, maintenance and optimization of your marking systems – fast, competent and with in-depth system know-how.',
     sections: [
@@ -85,7 +85,7 @@ export const servicePagesEn: (SubPage & { deSlug: string })[] = [
     ],
   },
   {
-    deSlug: 'ersatzteile', slug: 'spare-parts', nav: 'Spare parts', title: 'Spare parts',
+    deSlug: 'ersatzteile', slug: 'spare-parts', description: 'Spare and wear parts for topex printers, label dispensers, controllers and laser systems – including older product lines. Shipped worldwide.', nav: 'Spare parts', title: 'Spare parts',
     claim: 'The right part – shipped worldwide.',
     intro: 'We supply your existing systems with spare and wear parts: for printers, label dispensers, controllers and laser systems. This keeps your marking available for the long term.',
     sections: [
@@ -95,7 +95,7 @@ export const servicePagesEn: (SubPage & { deSlug: string })[] = [
     ],
   },
   {
-    deSlug: 'umbau-retrofit', slug: 'retrofit', nav: 'Retrofit', title: 'Retrofit of existing systems',
+    deSlug: 'umbau-retrofit', slug: 'retrofit', description: 'Retrofit instead of replacement: topex systems modernizes your labeling and marking system and replaces discontinued printers and controllers.', nav: 'Retrofit', title: 'Retrofit of existing systems',
     claim: 'Retrofit instead of replacement.',
     intro: 'Your system is running, but components have been discontinued or your requirements have changed? We retrofit existing systems and bring them up to date – cost-effectively and with as little downtime as possible.',
     sections: [
@@ -104,7 +104,7 @@ export const servicePagesEn: (SubPage & { deSlug: string })[] = [
     ],
   },
   {
-    deSlug: 'produktabkuendigungen', slug: 'discontinued-products', nav: 'Discontinued products', title: 'Discontinued products',
+    deSlug: 'produktabkuendigungen', slug: 'discontinued-products', description: 'Discontinued topex printers, controllers and components at a glance – with advice on spare parts, alternatives and retrofitting your system.', nav: 'Discontinued products', title: 'Discontinued products',
     claim: 'Discontinued product lines at a glance.',
     intro: 'The following product lines have been discontinued and are no longer available or only available for a limited time. Please check the nameplate to see whether your products are affected.',
     sections: [
@@ -134,7 +134,7 @@ export const servicePagesEn: (SubPage & { deSlug: string })[] = [
     ],
   },
   {
-    deSlug: 'reparatur-anfrage', slug: 'repair-request', nav: 'Repair request', title: 'Repair request',
+    deSlug: 'reparatur-anfrage', slug: 'repair-request', description: 'Repair request for topex printers, dispensers, controllers, lasers and thermal print heads: request online, send in, receive a cost estimate.', nav: 'Repair request', title: 'Repair request',
     claim: 'Send in for service or repair.',
     intro: 'Is your device defective or due for maintenance? Fill in the form – we will get back to you with the next steps. Please note the instructions for sending in devices.',
     form: 'reparatur',

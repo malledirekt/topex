@@ -15,6 +15,10 @@ export const site = {
   director: 'Marc Brunner, Lucas Russo',
   shareholders: ['Buday GmbH', 'Marc Brunner', 'Lucas Russo', 'Sarah Schempp'],
   taxNumber: '70070 / 14730',
+  // Tracking – leer lassen = kein Tracking und kein Cookie-Banner.
+  // GTM hat Vorrang; GA4 und Google Ads dann im Tag Manager einrichten.
+  gtmId: 'GTM-WT6P7DBB', // z. B. 'GTM-ABCD123'
+  ga4Id: '', // nur nötig ohne GTM, z. B. 'G-ABCDEFGHIJ'
   // E-Mail-Adressen nach Zuständigkeit
   emails: [
     { key: 'info', label: 'Allgemein', address: 'info@topex-systems.com' },

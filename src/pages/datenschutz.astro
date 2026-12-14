@@ -4,6 +4,7 @@ import { site } from '../data/site';
 
 // Hosting-Anbieter der Live-Website – bei Wechsel hier anpassen.
 const hoster = { name: 'domainfactory GmbH', address: 'Oskar-Messter-Straße 33, 85737 Ismaning, Deutschland' };
+const tracking = Boolean(site.gtmId || site.ga4Id);
 const h2 = 'text-2xl font-bold tracking-tight sm:text-3xl';
 const p = 'mt-4 text-lg leading-relaxed text-ink/70';
 ---
@@ -57,7 +58,18 @@ const p = 'mt-4 text-lg leading-relaxed text-ink/70';
 
         <div>
           <h2 class={h2}>6. Cookies, Analyse und eingebundene Dienste</h2>
-          <p class={p}>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Skripte werden von unserem eigenen Server geladen; es werden keine Inhalte von Drittanbietern eingebunden.</p>
+          {!tracking && (
+            <p class={p}>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriften und Skripte werden von unserem eigenen Server geladen; es werden keine Inhalte von Drittanbietern eingebunden.</p>
+          )}
+          {tracking && (
+            <>
+              <p class={p}><strong class="text-ink">Einwilligung.</strong> Beim ersten Besuch fragen wir in einem Hinweisfenster, ob Sie Statistik- und Marketing-Dienste erlauben. Ohne Ihre Einwilligung werden keine solchen Dienste geladen und keine Cookies von Google gesetzt. Ihre Auswahl speichern wir in Ihrem Browser (Local Storage). Sie können sie jederzeit über „Cookie-Einstellungen“ im Fußbereich der Website ändern oder widerrufen. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.</p>
+              {site.gtmId && <p class={p}><strong class="text-ink">Google Tag Manager.</strong> Nach Ihrer Einwilligung laden wir den Google Tag Manager der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Er verwaltet die unten genannten Dienste und setzt selbst keine Cookies; dabei wird Ihre IP-Adresse an Google übermittelt.</p>}
+              <p class={p}><strong class="text-ink">Google Analytics (Statistik).</strong> Mit Ihrer Einwilligung nutzen wir Google Analytics 4 der Google Ireland Limited, um die Nutzung unserer Website auszuwerten, etwa aufgerufene Seiten, Verweildauer, Herkunft und verwendetes Gerät. Dazu werden Cookies gesetzt; die Daten werden gekürzt und pseudonym verarbeitet und können an Server von Google LLC in den USA übermittelt werden. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</p>
+              <p class={p}><strong class="text-ink">Google Ads (Marketing).</strong> Mit Ihrer Einwilligung messen wir mit dem Conversion-Tracking von Google Ads, ob Besucher nach dem Klick auf eine unserer Anzeigen eine Anfrage stellen. Dazu setzt Google Cookies. Wir erhalten nur zusammengefasste Auswertungen, keine Daten, die Sie persönlich identifizieren.</p>
+              <p class={p}>Die Daten speichern wir höchstens 14 Monate. Mehr zur Datenverarbeitung durch Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="underline hover:text-brand">policies.google.com/privacy</a>.</p>
+            </>
+          )}
           <p class={p}>Unsere Website enthält Links zu Websites anderer Anbieter, zum Beispiel zu unseren Partnern. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Für dessen Datenverarbeitung gilt die dortige Datenschutzerklärung.</p>
         </div>
 

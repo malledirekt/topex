@@ -6,6 +6,7 @@ export type SubPage = {
   title: string;      // H1
   claim: string;      // Untertitel
   intro: string;      // Einleitungsabsatz
+  description?: string; // Meta-Beschreibung für Google (max. ca. 155 Zeichen); sonst Anfang des Intros
   image?: string;     // optionales Lead-Bild
   visual?: 'etikettiersysteme' | 'lasertechnik' | 'rfid' | 'etiketten'; // SVG-Grafik statt Foto
   gallery?: { src: string; caption: string }[];
@@ -109,6 +110,7 @@ export const industryPages: SubPage[] = [
 export const servicePages: SubPage[] = [
   {
     slug: 'support',
+    description: 'Support für topex Etikettier-, Laser- und RFID-Systeme: technische Hotline, Fernwartung, Wartung, Reparatur und Schulungen – direkt von topex systems.',
     nav: 'Support',
     title: 'Support',
     claim: 'Service, der überzeugt.',
@@ -122,6 +124,7 @@ export const servicePages: SubPage[] = [
   },
   {
     slug: 'ersatzteile',
+    description: 'Ersatz- und Verschleißteile für topex Drucker, Etikettenspender, Steuerungen und Lasersysteme – auch für ältere Baureihen. Versand weltweit.',
     nav: 'Ersatzteile',
     title: 'Ersatzteile',
     claim: 'Das passende Teil – weltweit geliefert.',
@@ -135,6 +138,7 @@ export const servicePages: SubPage[] = [
   },
   {
     slug: 'umbau-retrofit',
+    description: 'Retrofit statt Neuanschaffung: topex systems modernisiert Ihre Etikettier- und Kennzeichnungsanlage und ersetzt abgekündigte Drucker und Steuerungen.',
     nav: 'Umbau/Retrofit',
     title: 'Umbau von Bestandsanlagen',
     claim: 'Retrofit statt Neuanschaffung.',
@@ -147,6 +151,7 @@ export const servicePages: SubPage[] = [
   },
   {
     slug: 'produktabkuendigungen',
+    description: 'Abgekündigte topex Drucker, Steuerungen und Komponenten im Überblick – mit Beratung zu Ersatzteilen, Alternativen und Umbau Ihrer Bestandsanlage.',
     nav: 'Produktabkündigungen',
     title: 'Produktabkündigungen',
     claim: 'Abgekündigte Baureihen im Überblick.',
@@ -180,6 +185,7 @@ export const servicePages: SubPage[] = [
   },
   {
     slug: 'reparatur-anfrage',
+    description: 'Reparatur-Anfrage für topex Drucker, Spender, Steuerungen, Laser und Thermoleisten: online anfragen, einsenden, Kostenvoranschlag erhalten.',
     nav: 'Reparatur-Anfrage',
     title: 'Reparatur-Anfrage',
     claim: 'Einsendung zum Service oder zur Reparatur.',

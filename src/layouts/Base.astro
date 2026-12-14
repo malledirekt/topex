@@ -5,6 +5,7 @@ import { mainNav, servicePages } from '../data/pages';
 import { servicePagesEn } from '../data/en';
 import { ui, path, serviceHref, type Lang } from '../i18n';
 import { markdownPath } from '../lib/markdown';
+import Consent from '../components/Consent.astro';
 import interLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 
 // lang: Sprache der Seite · translation: Pfad derselben Seite in der anderen Sprache (falls vorhanden)
@@ -178,6 +179,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s
         <ul class="mt-4 space-y-2 text-white/75">
           <li><a href="/impressum/" class="hover:text-white">{t.imprint}</a></li>
           <li><a href="/datenschutz/" class="hover:text-white">{t.privacy}</a></li>
+          {(site.gtmId || site.ga4Id) && <li><a href="#" data-consent-open class="hover:text-white">{en ? 'Cookie settings' : 'Cookie-Einstellungen'}</a></li>}
         </ul>
       </div>
     </div>
@@ -213,5 +215,6 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
   </script>
+  <Consent lang={lang} />
 </body>
 </html>

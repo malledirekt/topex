@@ -10,7 +10,7 @@ interface Props { page: SubPage; section: string; sectionHref: string; lang?: La
 const { page, section, sectionHref, lang = 'de', translation } = Astro.props;
 const t = ui[lang];
 const title = `${page.title} – ${section} | topex systems`;
-const description = page.intro.slice(0, 155);
+const description = page.description ?? page.intro.slice(0, 155);
 ---
 <Base title={title} description={description} lang={lang} translation={translation}>
 

@@ -1,0 +1,52 @@
+# Automatisches Hochladen auf den Live-Server (domainfactory / cPanel)
+# Bei jedem Push auf main: Website bauen und per FTPS nach public_html/topex-systems.com laden.
+#
+# Einmalig in GitHub hinterlegen (Repository › Settings › Secrets and variables › Actions):
+#   FTP_SERVER    z. B. der Servername aus cPanel (oder topex-systems.com)
+#   FTP_USERNAME  FTP-Konto aus cPanel, das nur auf public_html/topex-systems.com zugreift
+#   FTP_PASSWORD  Passwort dieses FTP-Kontos
+#
+# Hochgeladen werden nur geänderte Dateien. api/config.php auf dem Server bleibt unberührt.
+
+name: Deploy Live (topex-systems.com)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # _headers gilt nur für die Cloudflare-Vorschau
+      - run: rm -f dist/_headers
+
+      - name: Per FTPS hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            api/config.php
+            cgi-bin/**
