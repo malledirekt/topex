@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { serviceHref } from '../i18n';
+const links = [
+  { label: 'Startseite', href: '/' },
+  { label: 'Support', href: serviceHref('de', 'support') },
+  { label: 'Ersatzteile', href: serviceHref('de', 'ersatzteile') },
+  { label: 'Reparatur-Anfrage', href: serviceHref('de', 'reparatur-anfrage') },
+  { label: 'English version', href: '/en/' },
+];
+---
+<Base title="Seite nicht gefunden | topex systems" description="Die gesuchte Seite gibt es nicht (mehr)." noindex>
+  <section class="relative overflow-hidden bg-paper">
+    <div class="absolute inset-0 grid-bg opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[90rem] px-5 pt-36 pb-24 sm:px-8 lg:px-12 lg:pt-44">
+      <p class="label text-brand">Fehler 404</p>
+      <h1 class="h-display mt-6 text-5xl sm:text-6xl">Seite nicht gefunden.</h1>
+      <p class="mt-6 max-w-2xl text-lg text-ink/70">Diese Seite gibt es nicht (mehr). Hier geht es weiter:</p>
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {links.map((l) => <li><a href={l.href} class="btn btn-ghost"><span>{l.label}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,3 +1,11 @@
 # Vorschau bei Cloudflare nicht bei Google listen (domainfactory ignoriert diese Datei)
 /*
   X-Robots-Tag: noindex
+
+# Markdown-Fassungen und Textdateien für KI-Assistenten
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

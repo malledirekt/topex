@@ -4,6 +4,7 @@ import { site, partner } from '../data/site';
 import { mainNav, servicePages } from '../data/pages';
 import { servicePagesEn } from '../data/en';
 import { ui, path, serviceHref, type Lang } from '../i18n';
+import { markdownPath } from '../lib/markdown';
 import interLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 
 // lang: Sprache der Seite · translation: Pfad derselben Seite in der anderen Sprache (falls vorhanden)
@@ -12,6 +13,7 @@ const { title, description, schema = [], noindex = false, lang = 'de', translati
 const t = ui[lang];
 const en = lang === 'en';
 const canonical = new URL(Astro.url.pathname, site.url).href;
+const mdPath = markdownPath(Astro.url.pathname);
 const otherLang: Lang = en ? 'de' : 'en';
 const switchHref = translation ?? (en ? '/' : '/en/');
 const deUrl = translation ? new URL(en ? translation : Astro.url.pathname, site.url).href : null;
@@ -58,6 +60,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {mdPath && <link rel="alternate" type="text/markdown" href={mdPath} />}
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   {deUrl && enUrl ? (
     <>

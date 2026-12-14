@@ -2,7 +2,7 @@
 export const site = {
   name: 'topex systems',
   legalName: 'topex systems GmbH',
-  url: 'https://topex-systems.com',
+  url: 'https://topex-systems.com', // Live-Domain – muss mit astro.config.mjs (site) übereinstimmen
   phone: '+49 7026 93160',
   phoneDisplay: '+49 (0)70 26 / 93 16-0',
   email: 'info@topex-systems.com', // Hauptadresse

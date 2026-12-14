@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://topex-systems.com',
+  site: 'https://topex-systems.com', // Live-Domain – muss mit src/data/site.ts (url) übereinstimmen
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'de',

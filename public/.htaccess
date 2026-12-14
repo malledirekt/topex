@@ -1,0 +1,21 @@
+# topex-systems.com – Live-Server (domainfactory / Apache)
+
+RewriteEngine On
+
+# Eine einzige Adresse für Google: immer https://topex-systems.com (ohne www)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://topex-systems.com/$1 [R=301,L]
+
+# Seiten immer mit abschließendem Schrägstrich (wie im Astro-Build)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\.[a-z0-9]+$ [NC]
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ https://topex-systems.com/$1/ [R=301,L]
+
+# Eigene Fehlerseite
+ErrorDocument 404 /404.html
+
+# Markdown-Fassungen und Textdateien für KI-Assistenten (llms.txt, llms-full.txt, *.md)
+AddType text/markdown .md
+AddCharset utf-8 .md .txt

@@ -1,0 +1,85 @@
+# =====================================================================
+#  topex.de  →  topex-systems.com   (dauerhafte 301-Umleitungen)
+#
+#  Diese Datei gehört NICHT auf den neuen Server, sondern auf den
+#  Webspace, auf den die Domain topex.de (und www.topex.de) zeigt.
+#  Dort darf sonst nichts liegen – nur diese .htaccess.
+#
+#  Jede alte Adresse wird einzeln auf die inhaltlich passende neue
+#  Seite umgeleitet. So geht Google-Ranking von topex.de auf
+#  topex-systems.com über. Bitte mindestens 1 Jahr, besser dauerhaft
+#  aktiv lassen.
+#
+#  E-Mail @topex.de ist davon NICHT betroffen (läuft über MX-Einträge).
+# =====================================================================
+
+RewriteEngine On
+
+# Ziel-Domain (nur hier ändern, falls nötig)
+# Flags: R=301 dauerhaft · L letzte Regel · QSD alte Parameter verwerfen · NE "#" nicht kodieren
+# ---------------------------------------------------------------------
+
+# ---------- DEUTSCH ----------------------------------------------------
+
+# Startseite
+RewriteRule ^/?$                                         https://topex-systems.com/ [R=301,L,QSD]
+
+# Service – direkte Entsprechungen
+RewriteRule ^service/support/?$                          https://topex-systems.com/service/support/ [R=301,L,QSD,NC]
+RewriteRule ^service/reparatur-anfrage/?$                https://topex-systems.com/service/reparatur-anfrage/ [R=301,L,QSD,NC]
+RewriteRule ^service/produkabkuendigung/?$               https://topex-systems.com/service/produktabkuendigungen/ [R=301,L,QSD,NC]
+RewriteRule ^service/(downloads|workflow)/?$             https://topex-systems.com/service/support/ [R=301,L,QSD,NC]
+RewriteRule ^mediathek/technische-dokumentation(/.*)?$   https://topex-systems.com/service/support/ [R=301,L,QSD,NC]
+
+# Etiketten & Transferfolien → Muttergesellschaft Buday
+RewriteRule ^produkte/etiketten-und-transferfolien(/.*)?$ https://www.buday.com/ [R=301,L,QSD,NC]
+RewriteRule ^etiketten-ansprechpartner/?$                https://www.buday.com/ [R=301,L,QSD,NC]
+
+# Sondermaschinen → Umbau / Retrofit
+RewriteRule ^produkte/(etikettiersysteme|lasertechnik)/sondermaschinen/?$ https://topex-systems.com/service/umbau-retrofit/ [R=301,L,QSD,NC]
+RewriteRule ^produkte/rfid/rfid-sonderloesungen/?$       https://topex-systems.com/service/umbau-retrofit/ [R=301,L,QSD,NC]
+
+# Etikettier-, Laser- und RFID-Systeme → Ersatzteile (Bestandskunden suchen Teile/Service)
+RewriteRule ^produkte/(etikettiersysteme|lasertechnik|rfid)(/.*)?$ https://topex-systems.com/service/ersatzteile/ [R=301,L,QSD,NC]
+RewriteRule ^videos/(thermo-transfer-etikettiersysteme|etikettierspender|laserbeschriftungssysteme)(/.*)?$ https://topex-systems.com/service/ersatzteile/ [R=301,L,QSD,NC]
+RewriteRule ^videos/topex-sondermaschinen/?$             https://topex-systems.com/service/umbau-retrofit/ [R=301,L,QSD,NC]
+
+# Branchen → Branchen-Bereich der Startseite
+RewriteRule ^branchen(/.*)?$                             https://topex-systems.com/#branchen [R=301,L,QSD,NE,NC]
+RewriteRule ^produkte/anwendungsberichte(/.*)?$          https://topex-systems.com/#branchen [R=301,L,QSD,NE,NC]
+
+# Kontakt, Partner, Rechtliches
+RewriteRule ^kontakt/(anfahrt-kontakt|ansprechpartner)/?$ https://topex-systems.com/#kontakt [R=301,L,QSD,NE,NC]
+RewriteRule ^unternehmen/vertretungen/?$                 https://topex-systems.com/#partner [R=301,L,QSD,NE,NC]
+RewriteRule ^kontakt/impressum/?$                        https://topex-systems.com/impressum/ [R=301,L,QSD,NC]
+RewriteRule ^kontakt/datenschutz/?$                      https://topex-systems.com/datenschutz/ [R=301,L,QSD,NC]
+
+# ---------- ENGLISCH ---------------------------------------------------
+
+RewriteRule ^en/?$                                       https://topex-systems.com/en/ [R=301,L,QSD,NC]
+RewriteRule ^en/service/support/?$                       https://topex-systems.com/en/service/support/ [R=301,L,QSD,NC]
+RewriteRule ^en/service/repair-enquiry/?$                https://topex-systems.com/en/service/repair-request/ [R=301,L,QSD,NC]
+RewriteRule ^en/service/product-discontinuation/?$       https://topex-systems.com/en/service/discontinued-products/ [R=301,L,QSD,NC]
+RewriteRule ^en/service/workflow/?$                      https://topex-systems.com/en/service/support/ [R=301,L,QSD,NC]
+RewriteRule ^en/media-library/(technical-documentation|software)(/.*)?$ https://topex-systems.com/en/service/support/ [R=301,L,QSD,NC]
+RewriteRule ^en/products/labels-and-transfer-foil(/.*)?$ https://www.buday.com/ [R=301,L,QSD,NC]
+RewriteRule ^en/etiketten-ansprechpartner/?$             https://www.buday.com/ [R=301,L,QSD,NC]
+RewriteRule ^en/products/(labeling-systems|laser-technology)/special-machines/?$ https://topex-systems.com/en/service/retrofit/ [R=301,L,QSD,NC]
+RewriteRule ^en/products/rfid/rfid-special-machines/?$   https://topex-systems.com/en/service/retrofit/ [R=301,L,QSD,NC]
+RewriteRule ^en/products/(labeling-systems|laser-technology|rfid)(/.*)?$ https://topex-systems.com/en/service/spare-parts/ [R=301,L,QSD,NC]
+RewriteRule ^en/media-library/videos/(thermo-transfer-labelling|label-dispenser|laser-marking)(/.*)?$ https://topex-systems.com/en/service/spare-parts/ [R=301,L,QSD,NC]
+RewriteRule ^en/media-library/videos/topex-special-machines/?$ https://topex-systems.com/en/service/retrofit/ [R=301,L,QSD,NC]
+RewriteRule ^en/industries(/.*)?$                        https://topex-systems.com/en/#branchen [R=301,L,QSD,NE,NC]
+RewriteRule ^en/products/application-reports(/.*)?$      https://topex-systems.com/en/#branchen [R=301,L,QSD,NE,NC]
+RewriteRule ^en/contact/partner-international/?$         https://topex-systems.com/en/#partner [R=301,L,QSD,NE,NC]
+RewriteRule ^en/contact/(approach-contact|contact-persons)/?$ https://topex-systems.com/en/#kontakt [R=301,L,QSD,NE,NC]
+RewriteRule ^en/contact/imprint/?$                       https://topex-systems.com/impressum/ [R=301,L,QSD,NC]
+RewriteRule ^en/contact/data-privacy/?$                  https://topex-systems.com/datenschutz/ [R=301,L,QSD,NC]
+# alle übrigen englischen Seiten (News, Videos, Unternehmen …)
+RewriteRule ^en/.*$                                      https://topex-systems.com/en/ [R=301,L,QSD,NC]
+
+# ---------- CHINESISCH → englische Startseite --------------------------
+RewriteRule ^zh(/.*)?$                                   https://topex-systems.com/en/ [R=301,L,QSD,NC]
+
+# ---------- ALLES ÜBRIGE (News, Videos, Unternehmen, Karriere, PDFs …) --
+RewriteRule ^.*$                                         https://topex-systems.com/ [R=301,L,QSD]
