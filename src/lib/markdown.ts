@@ -161,7 +161,6 @@ export function impressumMarkdown(): string {
     `${site.address.zip} ${site.address.city}`,
     '',
     `Geschäftsführer: ${site.director}`,
-    site.shareholders?.length ? `Gesellschafter: ${site.shareholders.join(', ')}` : false,
     '',
     '## Büro · Lieferung · Abholung',
     '',
