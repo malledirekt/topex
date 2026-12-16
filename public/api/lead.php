@@ -80,7 +80,66 @@ $routes = $cfg['routes'] ?? [
   'Ersatzteile' => 'order-service@topex-systems.com',
 ];
 $to = $routes[$interest] ?? $cfg['mail_to'];
-$ok = @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $cfg['mail_from'])
-   || @mail($to, $encSubject, $body, implode("\r\n", $headers));
+/*
+ * Versandweg (config.php → 'transport'):
+ *  'graph' = Microsoft Graph (App-Registrierung, empfohlen – Microsoft 365 lehnt sonst "Direct Send" ab)
+ *  'smtp'  = SMTP mit Anmeldung bei Microsoft 365 (smtp.office365.com:587, Postfach + Passwort)
+ *  'mail'  = PHP mail() über den Webhoster (alt – wird von Microsoft 365 mit 5.7.68 abgelehnt)
+ */
+$transport = $cfg['transport'] ?? 'mail';
+$replyName = $clean($name);
+
+function send_graph(array $c, string $to, string $subject, string $body, string $replyName, string $replyMail): bool {
+  $tok = curl_init('https://login.microsoftonline.com/' . rawurlencode($c['graph_tenant_id']) . '/oauth2/v2.0/token');
+  curl_setopt_array($tok, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
+    CURLOPT_POSTFIELDS => http_build_query(['client_id' => $c['graph_client_id'], 'client_secret' => $c['graph_client_secret'],
+      'scope' => 'https://graph.microsoft.com/.default', 'grant_type' => 'client_credentials'])]);
+  $t = json_decode((string)curl_exec($tok), true); curl_close($tok);
+  if (empty($t['access_token'])) { error_log('lead.php graph token: ' . json_encode($t)); return false; }
+  $msg = ['message' => [
+      'subject' => $subject,
+      'body' => ['contentType' => 'Text', 'content' => $body],
+      'toRecipients' => [['emailAddress' => ['address' => $to]]],
+      'replyTo' => [['emailAddress' => ['address' => $replyMail, 'name' => $replyName]]],
+    ], 'saveToSentItems' => true];
+  $ch = curl_init('https://graph.microsoft.com/v1.0/users/' . rawurlencode($c['mail_from']) . '/sendMail');
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $t['access_token'], 'Content-Type: application/json'],
+    CURLOPT_POSTFIELDS => json_encode($msg, JSON_UNESCAPED_UNICODE)]);
+  $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+  if ($code !== 202) error_log('lead.php graph send ' . $code . ': ' . $res);
+  return $code === 202;
+}
+
+function send_smtp(array $c, string $to, string $encSubject, string $body, array $headers): bool {
+  $host = $c['smtp_host'] ?? 'smtp.office365.com'; $port = (int)($c['smtp_port'] ?? 587);
+  $fp = @stream_socket_client("tcp://$host:$port", $en, $es, 20);
+  if (!$fp) { error_log("lead.php smtp connect: $es"); return false; }
+  stream_set_timeout($fp, 20);
+  $read = static function () use ($fp): string { $d = ''; while (($l = fgets($fp, 515)) !== false) { $d .= $l; if (isset($l[3]) && $l[3] === ' ') break; } return $d; };
+  $cmd = static function (string $c, string $expect) use ($fp, $read): bool { if ($c !== '') fwrite($fp, $c . "\r\n"); $r = $read(); if (strncmp($r, $expect, 3) !== 0) { error_log('lead.php smtp: ' . trim($r)); return false; } return true; };
+  $helo = 'EHLO topex-systems.com';
+  $ok = $cmd('', '220') && $cmd($helo, '250') && $cmd('STARTTLS', '220')
+     && stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT)
+     && $cmd($helo, '250') && $cmd('AUTH LOGIN', '334')
+     && $cmd(base64_encode($c['smtp_user']), '334') && $cmd(base64_encode($c['smtp_pass']), '235')
+     && $cmd('MAIL FROM:<' . $c['mail_from'] . '>', '250') && $cmd('RCPT TO:<' . $to . '>', '250') && $cmd('DATA', '354');
+  if ($ok) {
+    $data = implode("\r\n", array_merge($headers, ['To: <' . $to . '>', 'Subject: ' . $encSubject, 'Date: ' . date('r')])) . "\r\n\r\n"
+          . preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], "\r\n", $body));
+    $ok = $cmd($data . "\r\n.", '250');
+  }
+  @fwrite($fp, "QUIT\r\n"); fclose($fp);
+  return $ok;
+}
+
+if ($transport === 'graph') {
+  $ok = send_graph($cfg, $to, $subject, $body, $replyName, $email);
+} elseif ($transport === 'smtp') {
+  $ok = send_smtp($cfg, $to, $encSubject, $body, $headers);
+} else {
+  $ok = @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $cfg['mail_from'])
+     || @mail($to, $encSubject, $body, implode("\r\n", $headers));
+}
 
 out($ok ? 200 : 500, ['ok' => $ok]);
