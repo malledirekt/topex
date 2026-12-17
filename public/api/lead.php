@@ -87,15 +87,27 @@ $to = $routes[$interest] ?? $cfg['mail_to'];
  *  'mail'  = PHP mail() über den Webhoster (alt – wird von Microsoft 365 mit 5.7.68 abgelehnt)
  */
 $transport = $cfg['transport'] ?? 'mail';
+
+// Fehlerprotokoll: api/lead.log (per .htaccess gesperrt) – enthält keine Zugangsdaten
+$GLOBALS['lead_err'] = '';
+function lead_log(string $m): void {
+  $GLOBALS['lead_err'] = mb_substr($m, 0, 400);
+  error_log('lead.php ' . $m);
+  @file_put_contents(__DIR__ . '/lead.log', date('Y-m-d H:i:s') . ' ' . $m . "\n", FILE_APPEND | LOCK_EX);
+}
 $replyName = $clean($name);
 
 function send_graph(array $c, string $to, string $subject, string $body, string $replyName, string $replyMail): bool {
+  if (!function_exists('curl_init')) { lead_log('graph: PHP-Erweiterung curl fehlt'); return false; }
+  foreach (['graph_tenant_id', 'graph_client_id', 'graph_client_secret', 'mail_from'] as $k) if (trim((string)($c[$k] ?? '')) === '') { lead_log("graph: config '$k' leer"); return false; }
   $tok = curl_init('https://login.microsoftonline.com/' . rawurlencode($c['graph_tenant_id']) . '/oauth2/v2.0/token');
   curl_setopt_array($tok, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
     CURLOPT_POSTFIELDS => http_build_query(['client_id' => $c['graph_client_id'], 'client_secret' => $c['graph_client_secret'],
       'scope' => 'https://graph.microsoft.com/.default', 'grant_type' => 'client_credentials'])]);
-  $t = json_decode((string)curl_exec($tok), true); curl_close($tok);
-  if (empty($t['access_token'])) { error_log('lead.php graph token: ' . json_encode($t)); return false; }
+  $raw = curl_exec($tok); $cerr = curl_error($tok); curl_close($tok);
+  if ($raw === false) { lead_log('graph token: Verbindung fehlgeschlagen: ' . $cerr); return false; }
+  $t = json_decode((string)$raw, true);
+  if (empty($t['access_token'])) { lead_log('graph token: ' . ($t['error'] ?? '?') . ' – ' . strtok((string)($t['error_description'] ?? $raw), "\r\n")); return false; }
   $msg = ['message' => [
       'subject' => $subject,
       'body' => ['contentType' => 'Text', 'content' => $body],
@@ -106,18 +118,19 @@ function send_graph(array $c, string $to, string $subject, string $body, string 
   curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
     CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $t['access_token'], 'Content-Type: application/json'],
     CURLOPT_POSTFIELDS => json_encode($msg, JSON_UNESCAPED_UNICODE)]);
-  $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
-  if ($code !== 202) error_log('lead.php graph send ' . $code . ': ' . $res);
+  $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $cerr = curl_error($ch); curl_close($ch);
+  if ($res === false) { lead_log('graph send: Verbindung fehlgeschlagen: ' . $cerr); return false; }
+  if ($code !== 202) { $e = json_decode((string)$res, true); lead_log('graph send ' . $code . ': ' . ($e['error']['code'] ?? '') . ' – ' . ($e['error']['message'] ?? $res)); }
   return $code === 202;
 }
 
 function send_smtp(array $c, string $to, string $encSubject, string $body, array $headers): bool {
   $host = $c['smtp_host'] ?? 'smtp.office365.com'; $port = (int)($c['smtp_port'] ?? 587);
   $fp = @stream_socket_client("tcp://$host:$port", $en, $es, 20);
-  if (!$fp) { error_log("lead.php smtp connect: $es"); return false; }
+  if (!$fp) { lead_log("smtp connect: $es"); return false; }
   stream_set_timeout($fp, 20);
   $read = static function () use ($fp): string { $d = ''; while (($l = fgets($fp, 515)) !== false) { $d .= $l; if (isset($l[3]) && $l[3] === ' ') break; } return $d; };
-  $cmd = static function (string $c, string $expect) use ($fp, $read): bool { if ($c !== '') fwrite($fp, $c . "\r\n"); $r = $read(); if (strncmp($r, $expect, 3) !== 0) { error_log('lead.php smtp: ' . trim($r)); return false; } return true; };
+  $cmd = static function (string $c, string $expect) use ($fp, $read): bool { if ($c !== '') fwrite($fp, $c . "\r\n"); $r = $read(); if (strncmp($r, $expect, 3) !== 0) { lead_log('smtp: ' . trim($r)); return false; } return true; };
   $helo = 'EHLO topex-systems.com';
   $ok = $cmd('', '220') && $cmd($helo, '250') && $cmd('STARTTLS', '220')
      && stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT)
@@ -142,4 +155,6 @@ if ($transport === 'graph') {
      || @mail($to, $encSubject, $body, implode("\r\n", $headers));
 }
 
-out($ok ? 200 : 500, ['ok' => $ok]);
+if ($ok) @file_put_contents(__DIR__ . '/lead.log', date('Y-m-d H:i:s') . " ok $transport → $to\n", FILE_APPEND | LOCK_EX);
+if (!$ok && $transport === 'mail') lead_log('mail(): Versand fehlgeschlagen');
+out($ok ? 200 : 500, $ok ? ['ok' => true] : ['ok' => false, 'error' => 'send', 'detail' => $GLOBALS['lead_err']]);

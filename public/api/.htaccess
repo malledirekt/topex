@@ -1,0 +1,4 @@
+# Protokolle und Sicherungen nicht ausliefern
+<FilesMatch "\.(log|bak)$">
+  Require all denied
+</FilesMatch>
