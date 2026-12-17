@@ -190,7 +190,7 @@ export const servicePages: SubPage[] = [
     title: 'Reparatur-Anfrage',
     claim: 'Einsendung zum Service oder zur Reparatur.',
     intro:
-      'Ihr Gerät ist defekt oder soll gewartet werden? Füllen Sie das Formular aus – wir melden uns mit dem weiteren Vorgehen. Bitte beachten Sie die Hinweise zur Einsendung.',
+      'Ihr Gerät ist defekt oder soll gewartet werden? Senden Sie uns Ihre Anfrage – wir melden uns mit dem weiteren Vorgehen. Bitte beachten Sie die Hinweise zur Einsendung.',
     form: 'reparatur',
     sections: [
       { title: 'Hinweise zur Einsendung', bullets: [

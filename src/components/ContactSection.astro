@@ -1,5 +1,6 @@
 ---
 import { site, mail } from '../data/site';
+import MailContact from './MailContact.astro';
 import { ui, serviceHref, type Lang } from '../i18n';
 interface Props { lang?: Lang; }
 const { lang = 'de' } = Astro.props;
@@ -45,6 +46,8 @@ const field = 'w-full border border-ink/15 bg-white px-4 py-3.5 text-ink placeho
     </div>
 
     <div class="lg:col-span-7">
+      {!site.forms && <MailContact lang={lang} />}
+      {site.forms && (
       <form id="contact-form" class="marks relative border border-line bg-white p-6 text-brand shadow-[0_30px_80px_-40px_rgb(18_19_23/.35)] sm:p-10" action="/api/lead.php" method="post" novalidate data-reveal style="--d:.12s" data-status={JSON.stringify(status)}>
         <div class="grid gap-5 text-ink sm:grid-cols-2">
           <label class="block"><span class="label text-steel">{t.fName}</span><input name="name" required autocomplete="name" class={`mt-2 ${field}`} /></label>
@@ -71,6 +74,7 @@ const field = 'w-full border border-ink/15 bg-white px-4 py-3.5 text-ink placeho
           <p id="form-status" class="text-sm text-ink/70" role="status" aria-live="polite"></p>
         </div>
       </form>
+      )}
     </div>
   </div>
 </section>

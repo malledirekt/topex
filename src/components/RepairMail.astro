@@ -1,0 +1,40 @@
+---
+// Vorübergehender Ersatz für das Reparatur-Formular: E-Mail mit Vorlage an service@ (site.forms = false)
+import { mail } from '../data/site';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang; }
+const { lang = 'de' } = Astro.props;
+const en = lang === 'en';
+const fields = en
+  ? ['Company', 'Contact person', 'Street, number', 'Postcode, city', 'Phone', 'Reference number (if available)', 'Device (printer, dispenser, controller, laser, thermal print head …)', 'Type', 'Serial no.', 'Machine no.', 'Fault description']
+  : ['Firma', 'Ansprechpartner', 'Straße, Hausnummer', 'PLZ, Ort', 'Telefon', 'Bezugsnummer (falls vorhanden)', 'Gerät (Drucker, Spender, Steuerung, Laser, Thermoleiste …)', 'Typ', 'Seriennr.', 'Anlagen- oder Maschinennr.', 'Fehlerbeschreibung'];
+const subject = en ? 'Repair request' : 'Reparatur-Anfrage';
+const href = `mailto:${mail('service')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fields.map((f) => f + ':').join('\r\n') + '\r\n')}`;
+const help = en
+  ? [
+      { img: '/img/typenschild-steuerung.jpg', alt: 'Nameplate of a controller with the serial number (SN) highlighted', title: 'Serial number', text: 'Marked "SN" on the nameplate of the component – e.g. controller, laser, optics or thermal print head.' },
+      { img: '/img/typenschild-anlage.jpg', alt: 'Nameplates of printer and dispenser with the machine number highlighted', title: 'Machine number', text: 'Marked "Maschinen-Nr." on the nameplate of the printer or dispenser. For parts of a larger system, please state the number of the system.' },
+    ]
+  : [
+      { img: '/img/typenschild-steuerung.jpg', alt: 'Typenschild einer Steuerung mit markierter Seriennummer (SN)', title: 'Seriennummer', text: 'Steht als „SN" auf dem Typenschild des Bauteils – z. B. Steuerung, Laser, Optik oder Thermoleiste.' },
+      { img: '/img/typenschild-anlage.jpg', alt: 'Typenschilder von Drucker und Spender mit markierter Maschinen-Nr.', title: 'Anlagen- oder Maschinennummer', text: 'Steht als „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender. Bei Teilen einer Anlage bitte die Nummer der Anlage angeben.' },
+    ];
+---
+<div class="marks relative border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgb(18_19_23/.35)] sm:p-10">
+  <p class="text-ink/75">{en ? 'Send us your repair request by email. Please include the following details – the button opens your email program with a ready-made template:' : 'Senden Sie uns Ihre Reparatur-Anfrage bitte per E-Mail. Diese Angaben helfen uns – der Button öffnet Ihr E-Mail-Programm mit einer fertigen Vorlage:'}</p>
+  <ul class="mt-6 grid gap-x-8 gap-y-2 text-ink/80 sm:grid-cols-2">
+    {fields.map((f) => <li class="flex gap-3"><span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-brand"></span>{f}</li>)}
+  </ul>
+  <div class="mt-8 flex flex-wrap items-center gap-5">
+    <a href={href} class="btn btn-primary"><span>{en ? 'Write repair request' : 'Reparatur-Anfrage schreiben'}</span><span class="arrow" aria-hidden="true">→</span></a>
+    <a href={`mailto:${mail('service')}`} class="text-brand underline-offset-4 hover:underline">{mail('service')}</a>
+  </div>
+  <div class="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+    {help.map((h) => (
+      <figure>
+        <img src={h.img} alt={h.alt} loading="lazy" class="w-full border border-line" />
+        <figcaption class="mt-3 text-sm text-ink/70"><strong class="text-ink">{h.title}:</strong> {h.text}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>

@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import type { SubPage } from '../data/pages';
 import { site, mail } from '../data/site';
 import RepairForm from '../components/RepairForm.astro';
+import RepairMail from '../components/RepairMail.astro';
 import { ui, path, type Lang } from '../i18n';
 
 // lang/translation: Sprache und Pfad derselben Seite in der anderen Sprache (siehe Base.astro)
@@ -71,7 +72,7 @@ const description = page.description ?? page.intro.slice(0, 155);
           {page.form === 'reparatur' && (
             <div data-reveal>
               <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{t.repairH}</h2>
-              <div class="mt-6"><RepairForm lang={lang} /></div>
+              <div class="mt-6">{site.forms ? <RepairForm lang={lang} /> : <RepairMail lang={lang} />}</div>
               <p class="mt-4 text-sm text-ink/60">{t.photosA}<a href={`mailto:${mail('service')}`} class="underline hover:text-brand">{mail('service')}</a>.</p>
             </div>
           )}

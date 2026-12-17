@@ -33,7 +33,7 @@ export const ui = {
     // Kontaktbereich
     contactLabel: 'Kontakt', contactH1: 'Sprechen wir über', contactH2: 'Ihre Anwendung.',
     contactIntro: 'Beschreiben Sie kurz Ihre Anlage und Ihr Anliegen – wir melden uns mit einem konkreten Vorschlag.',
-    repairTeaser: 'Gerät defekt? Für Einsendungen nutzen Sie bitte direkt das Reparatur-Formular.', repairBtn: 'Zur Reparatur-Anfrage',
+    repairTeaser: 'Gerät defekt? Für Einsendungen nutzen Sie bitte direkt die Reparatur-Anfrage.', repairBtn: 'Zur Reparatur-Anfrage',
     phone: 'Telefon', email: 'E-Mail', serviceTech: 'Service & Technik', orders: 'Bestellungen',
     companyAddress: 'Firmenadresse', officeAddress: 'Büro · Lieferung · Abholung',
     fName: 'Name *', fCompany: 'Firma', fEmail: 'E-Mail *', fPhone: 'Telefon', fInterest: 'Anliegen', fChoose: 'Bitte wählen',
@@ -68,7 +68,7 @@ export const ui = {
     orgDescription: 'Service partner for industrial marking: support, spare parts and retrofit of existing labeling, laser and RFID systems.',
     contactLabel: 'Contact', contactH1: "Let's talk about", contactH2: 'your system.',
     contactIntro: 'Briefly describe your system and your request – we will get back to you with a concrete proposal.',
-    repairTeaser: 'Device defective? To send in equipment, please use the repair request form.', repairBtn: 'Go to repair request',
+    repairTeaser: 'Device defective? To send in equipment, please use the repair request.', repairBtn: 'Go to repair request',
     phone: 'Phone', email: 'Email', serviceTech: 'Service & technical', orders: 'Orders',
     companyAddress: 'Company address', officeAddress: 'Office · Delivery · Pickup',
     fName: 'Name *', fCompany: 'Company', fEmail: 'Email *', fPhone: 'Phone', fInterest: 'Topic', fChoose: 'Please select',

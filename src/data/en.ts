@@ -65,7 +65,7 @@ export const faqsEn = [
   { q: 'What does topex systems offer?', a: 'topex systems GmbH is a service partner for industrial marking. We offer support, spare parts and the retrofit of existing topex labeling, laser and RFID systems.' },
   { q: 'Who is my contact for service and spare parts for topex systems?', a: 'Service, repairs and spare parts for topex marking systems are provided by topex systems GmbH. Please send technical inquiries to service@topex-systems.com and commercial inquiries and orders to order-service@topex-systems.com.' },
   { q: 'Where can I get labels and transfer ribbons?', a: 'Labels and consumables are supplied by our parent company, Buday GmbH (www.buday.com). Existing items and item master data remain unchanged. Buday also offers industrial adhesive solutions, adhesive tapes and anti-slip solutions.' },
-  { q: 'How do I submit a repair request?', a: 'Fill in the form under Service › Repair request and describe the fault. After inspection, you will receive a cost estimate. If possible, include original labels, transfer ribbon if applicable, and the controller with the device so that we can fully test its function.' },
+  { q: 'How do I submit a repair request?', a: 'Submit your request under Service › Repair request and describe the fault. After inspection, you will receive a cost estimate. If possible, include original labels, transfer ribbon if applicable, and the controller with the device so that we can fully test its function.' },
   { q: 'Where do I send defective devices?', a: 'Please send devices and systems only to: topex systems GmbH, Daimlerstraße 2, 73268 Erkenbrechtsweiler, Germany – not to the company address in Ditzingen.' },
   { q: 'Where can I find the serial number and the machine number?', a: 'Both numbers are on the nameplate: the serial number is marked "SN" on the component (e.g. controller, laser or thermal print head), the machine number is marked "Maschinen-Nr." on the nameplate of the printer or dispenser.' },
   { q: 'What information do you need for a spare parts inquiry?', a: 'The quickest way is with the details from the nameplate: device type, serial number and – for parts of a larger system – the machine number. If available, please also include the item number of the spare part.' },
@@ -81,7 +81,7 @@ export const servicePagesEn: (SubPage & { deSlug: string })[] = [
     sections: [
       { title: 'What we offer', bullets: ['Technical hotline and remote support', 'Fast response to malfunctions and downtime', 'Servicing and maintenance', 'Repair of devices sent in'] },
       { title: 'Training', text: 'Maintenance, software and operator training prepares your staff to handle the system safely – on request directly at your site.' },
-      { title: 'Device defective?', text: 'Use our repair request form under Service › Repair request. You will also find the instructions for sending in devices there.' },
+      { title: 'Device defective?', text: 'Use our repair request under Service › Repair request. You will also find the instructions for sending in devices there.' },
     ],
   },
   {
@@ -136,7 +136,7 @@ export const servicePagesEn: (SubPage & { deSlug: string })[] = [
   {
     deSlug: 'reparatur-anfrage', slug: 'repair-request', description: 'Repair request for topex printers, dispensers, controllers, lasers and thermal print heads: request online, send in, receive a cost estimate.', nav: 'Repair request', title: 'Repair request',
     claim: 'Send in for service or repair.',
-    intro: 'Is your device defective or due for maintenance? Fill in the form – we will get back to you with the next steps. Please note the instructions for sending in devices.',
+    intro: 'Is your device defective or due for maintenance? Send us your request – we will get back to you with the next steps. Please note the instructions for sending in devices.',
     form: 'reparatur',
     sections: [
       { title: 'Instructions for sending in devices', bullets: [

@@ -17,6 +17,8 @@ export const site = {
   taxNumber: '70070 / 14730',
   // Tracking – leer lassen = kein Tracking und kein Cookie-Banner.
   // GTM hat Vorrang; GA4 und Google Ads dann im Tag Manager einrichten.
+  // Formulare vorübergehend aus (Versand über Microsoft 365 noch nicht eingerichtet): true = Formulare, false = E-Mail-Links
+  forms: false,
   gtmId: 'GTM-WT6P7DBB', // z. B. 'GTM-ABCD123'
   ga4Id: '', // nur nötig ohne GTM, z. B. 'G-ABCDEFGHIJ'
   // E-Mail-Adressen nach Zuständigkeit
@@ -138,7 +140,7 @@ export const faqs = [
   { q: 'Was bietet topex systems an?', a: 'Die topex systems GmbH ist Servicepartner für industrielle Kennzeichnung. Wir bieten Support, Ersatzteile und den Umbau (Retrofit) von Bestandsanlagen für topex Etikettier-, Laser- und RFID-Systeme.' },
   { q: 'Wer ist mein Ansprechpartner für Service und Ersatzteile für topex Anlagen?', a: 'Service, Reparaturen und Ersatzteile für topex Kennzeichnungssysteme erhalten Sie bei der topex systems GmbH. Technische Anfragen richten Sie an service@topex-systems.com, kaufmännische Anfragen und Bestellungen an order-service@topex-systems.com.' },
   { q: 'Wo bekomme ich Etiketten und Transferfolien?', a: 'Etiketten und Verbrauchsmaterial liefert unsere Muttergesellschaft, die Buday GmbH (www.buday.com). Bestehende Artikel und Artikelstammdaten bleiben unverändert. Buday bietet außerdem industrielle Klebelösungen, Klebebänder und Antirutschlösungen.' },
-  { q: 'Wie stelle ich eine Reparatur-Anfrage?', a: 'Füllen Sie das Formular unter Service › Reparatur-Anfrage aus und beschreiben Sie den Fehler. Nach der Prüfung erhalten Sie einen Kostenvoranschlag. Legen Sie dem Gerät nach Möglichkeit Original-Etiketten, ggf. Transferfolie und die Steuerung bei, damit wir die Funktion vollständig testen können.' },
+  { q: 'Wie stelle ich eine Reparatur-Anfrage?', a: 'Stellen Sie Ihre Anfrage unter Service › Reparatur-Anfrage und beschreiben Sie den Fehler. Nach der Prüfung erhalten Sie einen Kostenvoranschlag. Legen Sie dem Gerät nach Möglichkeit Original-Etiketten, ggf. Transferfolie und die Steuerung bei, damit wir die Funktion vollständig testen können.' },
   { q: 'An welche Adresse sende ich defekte Geräte?', a: 'Bitte senden Sie Geräte und Anlagen ausschließlich an: topex systems GmbH, Daimlerstraße 2, 73268 Erkenbrechtsweiler – nicht an die Firmenadresse in Ditzingen.' },
   { q: 'Wo finde ich die Seriennummer und die Anlagen- bzw. Maschinennummer?', a: 'Beide Nummern stehen auf dem Typenschild: die Seriennummer als „SN" auf dem Bauteil (z. B. Steuerung, Laser oder Thermoleiste), die Anlagennummer als „Maschinen-Nr." auf dem Typenschild von Drucker oder Spender.' },
   { q: 'Welche Angaben brauchen Sie für eine Ersatzteil-Anfrage?', a: 'Am schnellsten geht es mit den Angaben vom Typenschild: Gerätetyp, Seriennummer und – bei Teilen einer Anlage – die Anlagennummer. Wenn vorhanden, nennen Sie zusätzlich die Artikelnummer des Ersatzteils.' },

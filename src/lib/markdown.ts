@@ -2,7 +2,7 @@
 // Werden beim Build aus denselben Daten erzeugt wie die HTML-Seiten:
 //   /index.md, /en/index.md, /service/<slug>.md, /en/service/<slug>.md, /impressum.md
 // und zusammengefasst in /llms-full.txt.
-import { site, services, industries, workflow, partner, partners, faqs } from '../data/site';
+import { site, services, industries, workflow, partner, partners, faqs, mail } from '../data/site';
 import { servicePages, type SubPage } from '../data/pages';
 import { servicesEn, industriesEn, workflowEn, partnerScopeEn, faqsEn, servicePagesEn } from '../data/en';
 import { homeText } from '../data/home';
@@ -28,7 +28,7 @@ const contactBlock = (lang: Lang) => {
     ...site.emails.map((e) => `- ${en ? emailLabelEn[e.key] : e.label}: ${e.address}`),
     `- ${en ? 'Company address (orders, invoices, mail)' : 'Firmenadresse (Bestellungen, Rechnungen, Post)'}: ${site.legalName}, ${site.address.street}, ${site.address.zip} ${site.address.city}, ${en ? 'Germany' : 'Deutschland'}`,
     `- ${en ? 'Office, delivery, pickup and repair shipments' : 'Büro, Lieferung, Abholung und Einsendung von Reparaturen'}: ${site.office.street}, ${site.office.zip} ${site.office.city}, ${en ? 'Germany' : 'Deutschland'}`,
-    `- ${en ? 'Contact form' : 'Kontaktformular'}: ${u(en ? '/en/#kontakt' : '/#kontakt')}`,
+    `- ${en ? (site.forms ? 'Contact form' : 'Contact') : (site.forms ? 'Kontaktformular' : 'Kontakt')}: ${u(en ? '/en/#kontakt' : '/#kontakt')}`,
     `- ${en ? 'Repair request' : 'Reparatur-Anfrage'}: ${u(serviceHref(lang, 'reparatur-anfrage'))}`,
   ];
 };
@@ -128,8 +128,8 @@ export function serviceMarkdown(page: SubPage, lang: Lang): string {
       `## ${t.repairH}`,
       '',
       en
-        ? `Online form: ${u(serviceHref('en', 'reparatur-anfrage'))} – fields: company, contact person, address, email, phone, reference number, product (topex printer, topex dispenser, benchtop printer, controller, laser, thermal print head, other), type (e.g. 7054, 7108, 7162; controllers 7100, 7200, 7250), serial number, machine number, fault description.`
-        : `Online-Formular: ${u(serviceHref('de', 'reparatur-anfrage'))} – Angaben: Firma, Ansprechpartner, Adresse, E-Mail, Telefon, Bezugsnummer, Produkt (topex Drucker, topex Spender, Tischdrucker, Steuerung, Laser, Thermoleiste, Anderes), Typ (z. B. 7054, 7108, 7162; Steuerungen 7100, 7200, 7250), Seriennummer, Anlagen- bzw. Maschinennummer, Fehlerbeschreibung.`,
+        ? `${site.forms ? 'Online form' : `Request by email to ${mail('service')}, details see`}: ${u(serviceHref('en', 'reparatur-anfrage'))} – fields: company, contact person, address, email, phone, reference number, product (topex printer, topex dispenser, benchtop printer, controller, laser, thermal print head, other), type (e.g. 7054, 7108, 7162; controllers 7100, 7200, 7250), serial number, machine number, fault description.`
+        : `${site.forms ? 'Online-Formular' : `Anfrage per E-Mail an ${mail('service')}, Angaben siehe`}: ${u(serviceHref('de', 'reparatur-anfrage'))} – Angaben: Firma, Ansprechpartner, Adresse, E-Mail, Telefon, Bezugsnummer, Produkt (topex Drucker, topex Spender, Tischdrucker, Steuerung, Laser, Thermoleiste, Anderes), Typ (z. B. 7054, 7108, 7162; Steuerungen 7100, 7200, 7250), Seriennummer, Anlagen- bzw. Maschinennummer, Fehlerbeschreibung.`,
       '',
       en
         ? 'Serial number: marked "SN" on the nameplate of the component. Machine number: marked "Maschinen-Nr." on the nameplate of the printer or dispenser.'
